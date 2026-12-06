@@ -17,8 +17,8 @@
       tr: 'Bir ömür, binlerce karar', en: 'One life, a thousand choices'
     },
     {
-      id: 'dunefall', name: 'Dunefall', pkg: 'com.ehtiyarsgame.dunefall',
-      icon: 'dunefall.svg',
+      id: 'glassgrain', name: 'Glassgrain', pkg: 'com.ehtiyarsgame.glassgrain',
+      icon: 'glassgrain.svg',
       tr: 'Kumu elinle dök, duvardan duvara', en: 'Pour sand by hand, wall to wall'
     }
   ];
