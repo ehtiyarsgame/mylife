@@ -1,6 +1,6 @@
 # 🌱 Lifetide / Hayat Yolu — Ehtiyars Game
 
-> 📱 **Sürüm 1.0.0 (mağaza sürümü).** Telefona doğrudan kurmak için: [`apk/Lifetide-1.0.0.apk`](apk/Lifetide-1.0.0.apk) · Google Play paketi: [`apk/Lifetide-1.0.0.aab`](apk/Lifetide-1.0.0.aab)
+> 📱 **Sürüm 1.1.0 (mağaza sürümü).** Telefona doğrudan kurmak için: [`apk/Lifetide-1.1.0.apk`](apk/Lifetide-1.1.0.apk) · Google Play paketi: [`apk/Lifetide-1.1.0.aab`](apk/Lifetide-1.1.0.aab)
 >
 > 🚀 Yayın adımları: [`RELEASE.md`](RELEASE.md) · Mağaza metinleri ve görselleri: [`store/`](store/) · Stüdyo logosu: [`brand/`](brand/)
 >
