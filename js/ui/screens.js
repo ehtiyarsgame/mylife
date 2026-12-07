@@ -106,7 +106,7 @@ route('create', (root, opts = {}) => {
       btn('Geri', () => go('title'), 'ghost block'));
   };
   const start = () => {
-    if (!gender) { toast('👆 Önce cinsiyetini seç'); seg.animate([{ transform: 'translateX(-6px)' }, { transform: 'translateX(6px)' }, { transform: 'none' }], 300); return; }
+    if (!gender) { toast('👆 Önce cinsiyetini seç'); seg.scrollIntoView({ behavior: 'smooth', block: 'center' }); seg.animate([{ transform: 'translateX(-6px)' }, { transform: 'translateX(6px)' }, { transform: 'none' }], 300); return; }
     const name = nameIn.value.trim();
     const s = newLife({ seed, name: name || null, gender, daily });
     delete app.meta.pendingRoll;
