@@ -8,3 +8,4 @@ ios/
 *.jks
 *.keystore
 android/keystore.properties
+production/session-logs/
