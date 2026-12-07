@@ -1,6 +1,6 @@
-// Gelecek yılın falı: önümüzde ne var? Oyuncunun merakını canlı tutan küçük bir pencere.
+// Ufukta ne var: önümüzdeki yılda seni neler bekliyor? Oyuncunun merakını canlı tutan küçük bir pencere.
 // Ücretsiz hâlinde yalnızca kaç şeyin yaklaştığı ve simgeleri görünür; ne oldukları bir ödüllü
-// reklamla açılır. Fal uydurmaz: her satır oyunun gerçekten hazırladığı bir şeye dayanır
+// reklamla açılır. Uydurma bir kehanet değildir: her satır oyunun gerçekten hazırladığı bir şeye dayanır
 // (sırada bekleyen hikâye kartları, ekonominin gidişi, sağlık, aile, sınav, şans).
 import { cardById } from './events.js';
 import { JOBS } from './careers.js';

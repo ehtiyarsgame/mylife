@@ -14,7 +14,7 @@ const ENERGY_LINES = [
   ['🎮 Hazırsın', 'Enerjin dolu: birkaç mini oyun, birkaç karar… {ad} sana güveniyor.'],
 ];
 const DAY_LINES = [
-  ['🔮 Falın hazır', '{ad} için önümüzde neler var? Bir bak.'],
+  ['🔭 Ufukta yeni şeyler var', '{ad} için önümüzde neler var? Bir bak.'],
   ['📬 Seni özledik', '{ad} bir gündür kararını bekliyor. Hayat durmuyor!'],
   ['🃏 Yeni kartlar', '{ad} için yeni olaylar sırada. Ne seçeceksin?'],
 ];

@@ -20,11 +20,11 @@ export default {
   '📉 Ekonomi kötü gidiyor: şirket küçüldü ve sen de işten çıkarıldın. Kariyer sekmesinden yeni iş ara.': '📉 The economy is going badly: the company downsized and you were laid off. Look for a new job in the Career tab.',
   '📦 Şirketin yeniden yapılandı, pozisyonun kaldırıldı: işten çıkarıldın. Kariyer sekmesinden yeni iş ara.': '📦 Your company restructured and your position was cut: you were laid off. Look for a new job in the Career tab.',
   '{0} işinden çıkarıldı (küçülme).': 'Was laid off as {0} (downsizing).',
-  // next year's fortune
-  'Falın açıldı': 'Your fortune is revealed',
-  'Önünde {n} şey var…': '{n} things lie ahead…',
-  '📺 Falına bak': '📺 See your fortune',
-  'Gelecek yılın falı': "Next year's fortune",
+  // what is on the horizon
+  'Ufuktakiler': 'On the horizon',
+  'Ufukta {n} şey var…': '{n} things on the horizon…',
+  '📺 Ne olduklarını gör': '📺 See what they are',
+  'Ufukta ne var': "What's on the horizon",
   'Yarım kalan bir hikâye': 'An unfinished story',
   'Bir hikâye devam edecek: "{0}"': 'A story will continue: "{0}"',
   'Ufukta kara bulutlar': 'Dark clouds on the horizon',
@@ -57,7 +57,7 @@ export default {
   '⚡ Enerjin doldu!': '⚡ Your energy is full!', '{ad} seni bekliyor. Bu yıl neler olacak?': '{ad} is waiting for you. What will this year bring?',
   '⚡ Enerji tamam': '⚡ Energy ready', '{ad} için yeni bir yıl başlamak üzere. Kararlar seni bekliyor.': 'A new year is about to begin for {ad}. Decisions are waiting.',
   '🎮 Hazırsın': "🎮 You're ready", 'Enerjin dolu: birkaç mini oyun, birkaç karar… {ad} sana güveniyor.': 'Your energy is full: a few mini-games, a few choices… {ad} is counting on you.',
-  '🔮 Falın hazır': '🔮 Your fortune is ready', '{ad} için önümüzde neler var? Bir bak.': "What lies ahead for {ad}? Take a look.",
+  '🔭 Ufukta yeni şeyler var': '🔭 Something new on the horizon', '{ad} için önümüzde neler var? Bir bak.': "What lies ahead for {ad}? Take a look.",
   '📬 Seni özledik': '📬 We missed you', '{ad} bir gündür kararını bekliyor. Hayat durmuyor!': "{ad} has been waiting a day for your decision. Life doesn't stop!",
   '🃏 Yeni kartlar': '🃏 New cards', '{ad} için yeni olaylar sırada. Ne seçeceksin?': 'New events are lined up for {ad}. What will you choose?',
 };

@@ -195,17 +195,17 @@ function yearCard(render) {
   if (risk.length) card.append(h('div.task', { style: { borderColor: '#ff8a5b', background: 'rgba(255,138,91,.08)' } },
     h('span', { style: { fontSize: '22px' } }, '⚖️'),
     h('div.grow', {}, h('b', {}, T('İhmal etme: {x}', { x: risk.map(r => `${r.icon} ${T(r.name)}`).join(', ') })), h('div.tiny.muted', {}, risk.map(r => `${r.name}: ${r.neglect}. yıl olacak`).join(' · ') + '. Yıl sonunda bedeli var!'))));
-  // Gelecek yılın falı: ücretsiz hâlinde yalnızca kaç şeyin yaklaştığı görünür, ne oldukları bir reklamla açılır
+  // Ufukta ne var: ücretsiz hâlinde yalnızca kaç şeyin yaklaştığı görünür, ne oldukları bir reklamla açılır
   const fal = !infant && s.age >= 8 ? (y.fortune || fortune(s)) : [];
   if (fal.length) {
     const open = !!y.fortune;
     card.append(h('div.task', { style: { borderColor: '#7c5cff', background: 'rgba(124,92,255,.10)' } },
-      h('span', { style: { fontSize: '22px' } }, '🔮'),
+      h('span', { style: { fontSize: '22px' } }, '🔭'),
       h('div.grow', {},
-        h('b', {}, open ? T('Falın açıldı') : T('Önünde {n} şey var…', { n: fal.length })),
+        h('b', {}, open ? T('Ufuktakiler') : T('Ufukta {n} şey var…', { n: fal.length })),
         open ? h('div.col', { style: { gap: '4px', marginTop: '4px' } }, ...fal.map(f => h('div.tiny', {}, f.icon + ' ' + T(f.text))))
           : h('div.tiny.muted', {}, fal.map(f => f.icon + ' ' + T(f.vague)).join(' · '))),
-      open ? null : btn('📺 Falına bak', () => guard(async () => {
+      open ? null : btn('📺 Ne olduklarını gör', () => guard(async () => {
         if (await F.watchAd('fortune')) { y.fortune = fortune(s); save(); sfx.legend?.(); render(); }
       }), 'gold sm')));
   }
