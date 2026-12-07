@@ -9447,5 +9447,1384 @@
     "result": "Masaya oturdunuz…"
    }
   ]
+ },
+ {
+  "id": "sirket_grev",
+  "rarity": "rare",
+  "icon": "✊",
+  "title": "Grev",
+  "cond": {
+   "biz": 3
+  },
+  "cooldown": 10,
+  "text": "İşçilerin sendikalaştı ve zam istiyor. Üretim durdu, siparişler bekliyor.",
+  "options": [
+   {
+    "text": "Masaya otur, makul bir zam ver",
+    "effects": {
+     "bizMoney": -3,
+     "stats": {
+      "itibar": 3
+     },
+     "skills": {
+      "liderlik": 2,
+      "empati": 1
+     }
+    },
+    "result": "Anlaştınız. Maliyetin arttı ama çalışanların sana güveniyor."
+   },
+   {
+    "text": "İsteklerini reddet, bekle",
+    "effects": {},
+    "gamble": {
+     "p": 0.45,
+     "skill": "liderlik"
+    },
+    "success": {
+     "effects": {
+      "stats": {
+       "itibar": -2
+      }
+     },
+     "result": "Grev birkaç gün sonra bitti ama fabrikada soğuk rüzgârlar esiyor."
+    },
+    "fail": {
+     "effects": {
+      "bizMoney": -8,
+      "stats": {
+       "itibar": -5,
+       "mutluluk": -4
+      }
+     },
+     "result": "Grev haftalarca sürdü; en büyük müşterini kaybettin."
+    },
+    "result": "Bekleyiş başladı…"
+   },
+   {
+    "text": "Grevcileri işten çıkar",
+    "effects": {
+     "bizMoney": -2,
+     "stats": {
+      "itibar": -8,
+      "mutluluk": -3
+     }
+    },
+    "result": "Mahkemelik oldun; adın gazetelere kötü çıktı."
+   }
+  ]
+ },
+ {
+  "id": "is_kazasi",
+  "rarity": "rare",
+  "icon": "🚑",
+  "title": "İş kazası",
+  "cond": {
+   "biz": 3
+  },
+  "cooldown": 12,
+  "text": "Depoda bir çalışanın yüksek raftan düşüp yaralandı. Müfettiş yolda.",
+  "options": [
+   {
+    "text": "Tedavisini üstlen, güvenliği baştan kur",
+    "effects": {
+     "bizMoney": -2.5,
+     "stats": {
+      "itibar": 3
+     },
+     "skills": {
+      "empati": 2
+     }
+    },
+    "result": "Çalışanın iyileşti. Müfettiş yeni önlemleri örnek gösterdi.",
+    "honest": true
+   },
+   {
+    "text": "Sigortaya bırak, işine dön",
+    "effects": {
+     "stats": {
+      "mutluluk": -2
+     }
+    },
+    "gamble": {
+     "p": 0.5
+    },
+    "success": {
+     "effects": {},
+     "result": "Denetim sorunsuz geçti ama içinde bir burukluk kaldı."
+    },
+    "fail": {
+     "effects": {
+      "bizMoney": -7,
+      "stats": {
+       "itibar": -6
+      }
+     },
+     "result": "Müfettiş eksik önlemleri buldu: ağır ceza ve haberlerde adın."
+    },
+    "result": "Müfettiş depoya girdi…"
+   }
+  ]
+ },
+ {
+  "id": "kilit_calisan",
+  "rarity": "common",
+  "icon": "🧑‍💼",
+  "title": "En iyi çalışanın gidiyor",
+  "cond": {
+   "biz": 3
+  },
+  "cooldown": 8,
+  "text": "Satış müdürün rakipten iki katı maaş teklifi aldı. Müşterilerin yarısı onu tanıyor.",
+  "options": [
+   {
+    "text": "Teklifi eşle",
+    "effects": {
+     "bizMoney": -1.5
+    },
+    "result": "Kaldı. Pahalıya mal oldu ama müşterilerin de seninle kaldı."
+   },
+   {
+    "text": "Şirkete ortak yap",
+    "effects": {
+     "bizMoney": -0.5,
+     "bizTrend": 0.2,
+     "skills": {
+      "liderlik": 2
+     }
+    },
+    "result": "Artık şirketi kendi işi gibi görüyor; satışlar canlandı."
+   },
+   {
+    "text": "Gitsin, yerine yenisi gelir",
+    "effects": {
+     "bizTrend": -0.3,
+     "stats": {
+      "mutluluk": -2
+     }
+    },
+    "result": "Gitti ve birkaç büyük müşteriyi de yanında götürdü."
+   }
+  ]
+ },
+ {
+  "id": "aile_sirketi_kuzen",
+  "rarity": "common",
+  "icon": "👨‍👩‍👦",
+  "title": "Kuzen iş istiyor",
+  "cond": {
+   "biz": 2
+  },
+  "cooldown": 12,
+  "text": "Teyzen arıyor: oğlu iş arıyormuş, \"sen bizdensin, ona bir masa bulursun\" diyor. Kuzenin işten hiç anlamıyor.",
+  "options": [
+   {
+    "text": "İşe al",
+    "effects": {
+     "bizTrend": -0.15,
+     "stats": {
+      "sosyal": 1
+     }
+    },
+    "result": "Kuzenin her gün öğlene doğru geliyor ama teyzen çok mutlu."
+   },
+   {
+    "text": "Kibarca reddet",
+    "effects": {
+     "stats": {
+      "mutluluk": -2
+     }
+    },
+    "result": "Bayramda teyzen seninle konuşmadı."
+   },
+   {
+    "text": "Önce stajyer olarak başlasın",
+    "effects": {
+     "skills": {
+      "liderlik": 2
+     },
+     "stats": {
+      "itibar": 1
+     }
+    },
+    "result": "Kuzenin şaşırtıcı biçimde çalışkan çıktı. Belki de tek ihtiyacı bir şanstı."
+   }
+  ]
+ },
+ {
+  "id": "siber_saldiri",
+  "rarity": "rare",
+  "icon": "💻",
+  "title": "Fidye yazılımı",
+  "cond": {
+   "biz": 4
+  },
+  "cooldown": 12,
+  "text": "Sabah bilgisayarlar açılmadı. Ekranda bir mesaj: \"Verilerin bizde, ödersen geri veririz.\"",
+  "options": [
+   {
+    "text": "Fidyeyi öde",
+    "effects": {
+     "bizMoney": -5,
+     "stats": {
+      "itibar": -2
+     }
+    },
+    "result": "Verilerin geri geldi… şimdilik. Ödeyenin tekrar hedef olduğunu duydun."
+   },
+   {
+    "text": "Yedekten kurtar, savcılığa bildir",
+    "effects": {},
+    "gamble": {
+     "p": 0.55,
+     "skill": "teknoloji"
+    },
+    "success": {
+     "effects": {
+      "bizMoney": -1,
+      "stats": {
+       "itibar": 3
+      }
+     },
+     "result": "Yedekler sağlam çıktı! İki günde ayağa kalktınız."
+    },
+    "fail": {
+     "effects": {
+      "bizMoney": -8
+     },
+     "result": "Yedekler de bozuktu. Haftalarca kâğıt kalemle çalıştınız."
+    },
+    "result": "Bilgi işlem ekibi gece boyu çalıştı…"
+   },
+   {
+    "text": "Müşterilere açıkça duyur",
+    "effects": {
+     "stats": {
+      "itibar": 2
+     },
+     "bizTrend": -0.1
+    },
+    "result": "Dürüstlüğün takdir gördü ama bazı müşteriler tedirgin oldu.",
+    "honest": true
+   }
+  ]
+ },
+ {
+  "id": "hissedar_baskisi",
+  "rarity": "rare",
+  "icon": "📊",
+  "title": "Yatırımcı baskısı",
+  "cond": {
+   "biz": 4
+  },
+  "cooldown": 10,
+  "text": "Ortak yatırımcın sabırsız: \"Ya bu yıl iki kat büyürüz ya da payımı çekerim.\"",
+  "options": [
+   {
+    "text": "Gaza bas, agresif büyü",
+    "effects": {
+     "bizBoost": {
+      "mul": 1.6,
+      "years": 2
+     },
+     "stats": {
+      "mutluluk": -2
+     }
+    },
+    "result": "Yeni şubeler, yeni borçlar. İyi giderse rekor, kötü giderse büyük çöküş."
+   },
+   {
+    "text": "Yavaş ve sağlam gideceğiz de",
+    "effects": {
+     "bizTrend": -0.1,
+     "stats": {
+      "mutluluk": 2
+     }
+    },
+    "result": "Yatırımcı homurdandı ama kaldı. Uykun rahat."
+   },
+   {
+    "text": "Payını geri satın al",
+    "effects": {
+     "bizMoney": -10,
+     "skills": {
+      "liderlik": 3
+     }
+    },
+    "result": "Kasa boşaldı ama şirket yeniden tamamen senin."
+   }
+  ]
+ },
+ {
+  "id": "kartel_teklif",
+  "rarity": "rare",
+  "icon": "🤝",
+  "title": "Fiyat anlaşması",
+  "cond": {
+   "biz": 3
+  },
+  "cooldown": 14,
+  "text": "Rakiplerin gizli bir toplantıda öneriyor: \"Fiyatları hep birlikte yükseltelim, herkes kazansın.\"",
+  "options": [
+   {
+    "text": "Anlaşmaya katıl",
+    "effects": {
+     "stats": {
+      "itibar": -5
+     }
+    },
+    "gamble": {
+     "p": 0.6
+    },
+    "success": {
+     "effects": {
+      "bizMoney": 6
+     },
+     "result": "Bir yıl boyunca herkes kazandı. Vicdanın hariç."
+    },
+    "fail": {
+     "effects": {
+      "biz": "down",
+      "stats": {
+       "mutluluk": -8
+      }
+     },
+     "result": "Rekabet Kurumu kapıya dayandı: dev ceza, işletmen ağır yara aldı."
+    },
+    "result": "Masada el sıkışıldı…"
+   },
+   {
+    "text": "Reddet ve fiyatını düşük tut",
+    "effects": {
+     "stats": {
+      "itibar": 4
+     },
+     "bizTrend": 0.1
+    },
+    "result": "Müşteriler fark etti: herkes zam yaparken sen yapmadın.",
+    "honest": true
+   }
+  ]
+ },
+ {
+  "id": "viral_sikayet",
+  "rarity": "common",
+  "icon": "📱",
+  "title": "Viral şikâyet",
+  "cond": {
+   "biz": 3
+  },
+  "cooldown": 8,
+  "text": "Bir müşterinin şikâyet videosu bir gecede milyonlarca kez izlendi.",
+  "options": [
+   {
+    "text": "Hemen özür dile ve telafi et",
+    "effects": {
+     "bizMoney": -1,
+     "stats": {
+      "itibar": 3
+     }
+    },
+    "result": "Özür videon da yayıldı; insanlar \"işte böyle yapılır\" dedi."
+   },
+   {
+    "text": "Avukatlarla susturmaya çalış",
+    "effects": {
+     "stats": {
+      "itibar": -6
+     },
+     "bizTrend": -0.2
+    },
+    "result": "Susturmaya çalışmak videoyu daha da büyüttü."
+   },
+   {
+    "text": "Görmezden gel",
+    "effects": {
+     "bizTrend": -0.3
+    },
+    "result": "Bir hafta sonra geçti sandın; satışlar başka şey söylüyor."
+   }
+  ]
+ },
+ {
+  "id": "maas_odeyememe",
+  "rarity": "rare",
+  "icon": "💸",
+  "title": "Maaş günü",
+  "cond": {
+   "biz": 2
+  },
+  "cooldown": 10,
+  "text": "Tahsilatlar gecikti, kasada maaşlara yetecek para yok. Yarın maaş günü.",
+  "options": [
+   {
+    "text": "Kendi birikiminle öde",
+    "effects": {
+     "moneyPct": -0.25,
+     "stats": {
+      "itibar": 4
+     },
+     "skills": {
+      "liderlik": 2
+     }
+    },
+    "result": "Kimse bir şey fark etmedi. Sen fark ettin: zor günlerin patronu sensin."
+   },
+   {
+    "text": "Maaşları bir hafta ertele, açıkla",
+    "effects": {
+     "stats": {
+      "itibar": -2
+     },
+     "skills": {
+      "empati": 1
+     }
+    },
+    "result": "Homurdandılar ama anladılar. Bir hafta sonra herkes parasını aldı."
+   },
+   {
+    "text": "Birkaç kişiyi çıkar",
+    "effects": {
+     "bizMoney": 1.5,
+     "stats": {
+      "mutluluk": -5,
+      "itibar": -3
+     }
+    },
+    "result": "Kasa rahatladı. O akşam uyuyamadın."
+   }
+  ]
+ },
+ {
+  "id": "fuar_firsati",
+  "rarity": "rare",
+  "icon": "🌐",
+  "title": "Uluslararası fuar",
+  "cond": {
+   "biz": 4
+  },
+  "cooldown": 10,
+  "text": "Avrupa'daki büyük fuarda stant açmak pahalı ama yeni pazarlar demek.",
+  "options": [
+   {
+    "text": "Stant aç, en iyi ürünlerini götür",
+    "effects": {
+     "bizMoney": -3
+    },
+    "gamble": {
+     "p": 0.5,
+     "skill": "dil"
+    },
+    "success": {
+     "effects": {
+      "bizMoney": 9,
+      "bizTrend": 0.2,
+      "stats": {
+       "itibar": 3
+      }
+     },
+     "result": "Üç yeni ülkeden sipariş aldın!"
+    },
+    "fail": {
+     "effects": {
+      "stats": {
+       "mutluluk": -2
+      }
+     },
+     "result": "Kartvizitler toplandı, sipariş gelmedi. Belki seneye."
+    },
+    "result": "Fuarın kapıları açıldı…"
+   },
+   {
+    "text": "Bu yıl yerel pazara odaklan",
+    "effects": {
+     "stats": {
+      "mutluluk": 1
+     }
+    },
+    "result": "Bildiğin yolda kaldın."
+   }
+  ]
+ },
+ {
+  "id": "zengin_onyargi",
+  "rarity": "common",
+  "icon": "🏫",
+  "title": "\"Babasının parası\"",
+  "cond": {
+   "age": [
+    12,
+    17
+   ],
+   "wealth": [
+    "zengin"
+   ]
+  },
+  "once": true,
+  "text": "Sınıfta ne yapsan \"zaten zengin, babası halleder\" diyorlar. Başarın bile senin sayılmıyor.",
+  "options": [
+   {
+    "text": "Kendini kanıtlamak için daha çok çalış",
+    "effects": {
+     "stats": {
+      "disiplin": 3,
+      "mutluluk": -1
+     },
+     "skills": {
+      "matematik": 1,
+      "dil": 1
+     }
+    },
+    "result": "Birinci olduğunda en çok kıskananlar bile alkışladı."
+   },
+   {
+    "text": "Herkese hediyeler al, sevilmeye çalış",
+    "effects": {
+     "money": -3000,
+     "stats": {
+      "sosyal": 1,
+      "itibar": -2
+     }
+    },
+    "result": "Hediyeleri aldılar. Arkalarından konuşmaya da devam ettiler."
+   },
+   {
+    "text": "Kafana takma, gerçek dostlarını bul",
+    "effects": {
+     "stats": {
+      "mutluluk": 2
+     },
+     "friend": 1
+    },
+    "result": "Paranın değil seni sevenlerin kimler olduğunu öğrendin."
+   }
+  ]
+ },
+ {
+  "id": "aile_isi_baskisi",
+  "rarity": "rare",
+  "icon": "🏢",
+  "title": "Aile şirketi seni bekliyor",
+  "cond": {
+   "age": [
+    18,
+    26
+   ],
+   "wealth": [
+    "zengin",
+    "varlikli"
+   ]
+  },
+  "once": true,
+  "text": "Baban emekliliğe hazırlanıyor: \"Şirket senin, yarın işe başla.\" Senin ise bambaşka bir hayalin var.",
+  "options": [
+   {
+    "text": "Aile işine gir",
+    "effects": {
+     "money": 60000,
+     "stats": {
+      "mutluluk": -4,
+      "itibar": 2
+     },
+     "skills": {
+      "ticaret": 3,
+      "liderlik": 2
+     }
+    },
+    "result": "Maaşın iyi, masan büyük. Bazen eski hayallerine bakıp iç çekiyorsun."
+   },
+   {
+    "text": "Kendi yolunu seç",
+    "effects": {
+     "stats": {
+      "mutluluk": 4
+     },
+     "homeStress": 8
+    },
+    "result": "Baban günlerce konuşmadı. Sonra bir akşam \"seninle gurur duyuyorum\" dedi."
+   },
+   {
+    "text": "Bir yıl dene, sonra karar ver",
+    "effects": {
+     "skills": {
+      "ticaret": 2
+     },
+     "stats": {
+      "disiplin": 1
+     }
+    },
+    "result": "Bir yıl sonra kararını daha iyi bileceksin."
+   }
+  ]
+ },
+ {
+  "id": "sahte_dost",
+  "rarity": "common",
+  "icon": "🦊",
+  "title": "Yeni en iyi arkadaş",
+  "cond": {
+   "age": [
+    20,
+    50
+   ],
+   "wealth": [
+    "zengin",
+    "varlikli"
+   ]
+  },
+  "cooldown": 12,
+  "text": "Üç aydır tanıdığın \"kankan\" harika bir iş fikri için senden büyük bir para istiyor.",
+  "options": [
+   {
+    "text": "Ver, belki gerçekten tutar",
+    "effects": {},
+    "gamble": {
+     "p": 0.2,
+     "skill": "ticaret"
+    },
+    "success": {
+     "effects": {
+      "money": 150000,
+      "stats": {
+       "mutluluk": 3
+      }
+     },
+     "result": "İnanılmaz ama tuttu! Kankan gerçekmiş."
+    },
+    "fail": {
+     "effects": {
+      "money": -120000,
+      "stats": {
+       "mutluluk": -5
+      },
+      "friend": -1
+     },
+     "result": "Para da kanka da ortadan kayboldu. Telefonu kapalı."
+    },
+    "result": "Parayı havale ettin…"
+   },
+   {
+    "text": "Önce iş planını görmek iste",
+    "effects": {
+     "skills": {
+      "ticaret": 2
+     }
+    },
+    "result": "Plan diye getirdiği şey bir peçeteye çizilmiş bir ok işaretiydi."
+   },
+   {
+    "text": "Kibarca reddet",
+    "effects": {
+     "stats": {
+      "sosyal": -1
+     }
+    },
+    "result": "O günden sonra seni daha az aramaya başladı. Anlamlı."
+   }
+  ]
+ },
+ {
+  "id": "gosteris_baskisi",
+  "rarity": "common",
+  "icon": "🚘",
+  "title": "Çevre baskısı",
+  "cond": {
+   "age": [
+    22,
+    50
+   ],
+   "wealth": [
+    "zengin",
+    "varlikli"
+   ]
+  },
+  "cooldown": 10,
+  "text": "Çevrendeki herkes son model araba aldı. Kulüpteki sohbetler hep aynı: \"Sen hâlâ onunla mı geziyorsun?\"",
+  "options": [
+   {
+    "text": "Sen de al",
+    "effects": {
+     "money": -400000,
+     "stats": {
+      "mutluluk": 3,
+      "itibar": 1
+     }
+    },
+    "result": "Kapıdan çıkarken herkes baktı. Taksitler ise kimseye görünmüyor."
+   },
+   {
+    "text": "Arabana sadık kal",
+    "effects": {
+     "stats": {
+      "disiplin": 2,
+      "mutluluk": -1
+     }
+    },
+    "result": "Eski araban bir kez daha seni eve sağ salim getirdi."
+   },
+   {
+    "text": "O parayla bir burs fonu kur",
+    "effects": {
+     "money": -150000,
+     "stats": {
+      "itibar": 5,
+      "mutluluk": 3
+     }
+    },
+    "result": "Kulüpte artık senin arabanı değil, okuttuğun çocukları konuşuyorlar."
+   }
+  ]
+ },
+ {
+  "id": "zabita_ceza",
+  "rarity": "common",
+  "icon": "🧾",
+  "title": "Zabıta",
+  "cond": {
+   "biz": 1,
+   "wealth": [
+    "fakir",
+    "orta"
+   ]
+  },
+  "cooldown": 8,
+  "text": "Zabıta tezgâhına ceza yazdı: işgaliye belgen eksik. Ceza bir haftalık kazancın kadar.",
+  "options": [
+   {
+    "text": "Cezayı öde, belgeni çıkar",
+    "effects": {
+     "bizMoney": -2,
+     "skills": {
+      "ticaret": 1
+     }
+    },
+    "result": "Artık belgen var; bir dahaki denetimde başın dik.",
+    "honest": true
+   },
+   {
+    "text": "Tezgâhı topla, başka sokakta aç",
+    "effects": {},
+    "gamble": {
+     "p": 0.5
+    },
+    "success": {
+     "effects": {
+      "bizMoney": 1
+     },
+     "result": "Yeni köşe daha da işlek çıktı!"
+    },
+    "fail": {
+     "effects": {
+      "bizMoney": -3,
+      "stats": {
+       "mutluluk": -3
+      }
+     },
+     "result": "Zabıta orada da yakaladı; bu sefer malın da gitti."
+    },
+    "result": "Tezgâhı topladın…"
+   }
+  ]
+ },
+ {
+  "id": "tefeci",
+  "rarity": "rare",
+  "icon": "🦈",
+  "title": "Bankadan kredi çıkmadı",
+  "cond": {
+   "biz": 1,
+   "wealth": [
+    "fakir"
+   ]
+  },
+  "cooldown": 12,
+  "text": "Büyümek için sermaye lazım ama banka \"teminatın yok\" dedi. Mahalledeki bir \"abi\" yüksek faizle borç teklif ediyor.",
+  "options": [
+   {
+    "text": "Tefeciden al",
+    "effects": {},
+    "gamble": {
+     "p": 0.35,
+     "skill": "ticaret"
+    },
+    "success": {
+     "effects": {
+      "bizBoost": {
+       "mul": 1.4,
+       "years": 2
+      },
+      "stats": {
+       "mutluluk": -2
+      }
+     },
+     "result": "Mal aldın, sattın, borcu zamanında kapattın. Bir daha asla, dedin."
+    },
+    "fail": {
+     "effects": {
+      "money": -40000,
+      "stats": {
+       "mutluluk": -10,
+       "saglik": -3
+      }
+     },
+     "result": "Faiz her ay katlandı. Borcu kapatmak için her şeyini sattın."
+    },
+    "result": "Parayı aldın; artık saat işliyor…"
+   },
+   {
+    "text": "Reddet, birikimle yavaş büyü",
+    "effects": {
+     "stats": {
+      "disiplin": 2
+     },
+     "skills": {
+      "ticaret": 1
+     }
+    },
+    "result": "Yavaş ama kimseye borcun yok."
+   },
+   {
+    "text": "Kooperatife üye ol, mikrokredi başvur",
+    "effects": {
+     "bizMoney": 1,
+     "skills": {
+      "ticaret": 2
+     },
+     "stats": {
+      "sosyal": 1
+     }
+    },
+    "result": "Küçük ama dürüst bir kredi çıktı; üstelik yeni esnaf dostların oldu."
+   }
+  ]
+ },
+ {
+  "id": "akraba_sermaye",
+  "rarity": "common",
+  "icon": "👴",
+  "title": "Amcanın birikimi",
+  "cond": {
+   "biz": 1,
+   "wealth": [
+    "fakir",
+    "orta"
+   ],
+   "age": [
+    18,
+    35
+   ]
+  },
+  "once": true,
+  "text": "Amcan, yıllardır biriktirdiği parayı uzatıyor: \"Al evlat, dükkânını aç. Kazanınca geri verirsin.\"",
+  "options": [
+   {
+    "text": "Teşekkür ederek al",
+    "effects": {
+     "money": 80000,
+     "stats": {
+      "mutluluk": 3
+     },
+     "chain": {
+      "id": "amca_borcu",
+      "delay": 4
+     }
+    },
+    "result": "Amcanın gözleri doldu. Artık iki kişinin hayalini taşıyorsun."
+   },
+   {
+    "text": "Alamam, o senin yaşlılığın",
+    "effects": {
+     "stats": {
+      "itibar": 2,
+      "mutluluk": -1
+     }
+    },
+    "result": "Amcan gururlandı: \"Bu kafayla zengin olursun.\""
+   }
+  ]
+ },
+ {
+  "id": "amca_borcu",
+  "rarity": "rare",
+  "icon": "👴",
+  "title": "Amcanın borcu",
+  "cond": {
+   "age": [
+    20,
+    45
+   ]
+  },
+  "chainOnly": true,
+  "text": "Yıllar önce amcandan aldığın sermaye aklına geldi. Amcan hiç sormadı ama emekli maaşı yetmiyor.",
+  "options": [
+   {
+    "text": "Faiziyle geri öde",
+    "effects": {
+     "money": -100000,
+     "stats": {
+      "itibar": 4,
+      "mutluluk": 4
+     }
+    },
+    "result": "Amcan parayı torunlarının okulu için ayırdı. Sana sarılıp ağladı.",
+    "honest": true
+   },
+   {
+    "text": "Biraz daha bekle",
+    "effects": {
+     "stats": {
+      "mutluluk": -3
+     }
+    },
+    "result": "Amcan bir şey demedi. Sen her bayram utanıyorsun."
+   }
+  ]
+ },
+ {
+  "id": "kedi_mail",
+  "rarity": "common",
+  "icon": "🐈",
+  "title": "Kedinin maili",
+  "cond": {
+   "age": [
+    22,
+    60
+   ],
+   "hasJob": true
+  },
+  "once": true,
+  "text": "Kedin klavyenin üstünden yürüdü ve patronuna \"jjjjjjjkkkkkk;;;;;\" konulu bir mail gitti.",
+  "options": [
+   {
+    "text": "\"Kedim adına özür dilerim\" diye yaz",
+    "effects": {
+     "stats": {
+      "mutluluk": 3,
+      "sosyal": 1
+     }
+    },
+    "result": "Patronun cevap yazdı: \"Kedine terfi düşünüyoruz, raporları senden daha kısa.\""
+   },
+   {
+    "text": "\"Hacklendim\" de",
+    "effects": {
+     "stats": {
+      "itibar": -1
+     }
+    },
+    "result": "Bilgi işlem iki gün boyunca bilgisayarını inceledi. Kediye kimse sormadı."
+   }
+  ]
+ },
+ {
+  "id": "mikrofon_acik",
+  "rarity": "common",
+  "icon": "🎤",
+  "title": "Mikrofon açık",
+  "cond": {
+   "age": [
+    20,
+    60
+   ],
+   "hasJob": true
+  },
+  "once": true,
+  "text": "Online toplantıda mikrofonun açık kalmış. Bulaşık yıkarken avazın çıktığı kadar şarkı söylediğini 40 kişi dinledi.",
+  "options": [
+   {
+    "text": "\"Bir dahaki toplantıda istek parça alıyorum\" de",
+    "effects": {
+     "stats": {
+      "sosyal": 2,
+      "mutluluk": 3
+     },
+     "karizma": 0.5
+    },
+    "result": "Genel müdür bir şarkı istedi. Şirketin yılbaşı partisinde sahne senin."
+   },
+   {
+    "text": "Kamerayı kapat ve sonsuza dek yok ol",
+    "effects": {
+     "stats": {
+      "mutluluk": -1
+     }
+    },
+    "result": "Ertesi gün asansörde biri sessizce aynı şarkıyı mırıldandı."
+   }
+  ]
+ },
+ {
+  "id": "yanlis_kisi_mesaj",
+  "rarity": "common",
+  "icon": "💬",
+  "title": "Yanlış kişi",
+  "cond": {
+   "age": [
+    14,
+    45
+   ]
+  },
+  "once": true,
+  "text": "Arkadaşın hakkında yazdığın mesajı… arkadaşının kendisine gönderdin. Mavi tikler çoktan yandı.",
+  "options": [
+   {
+    "text": "Hemen ara, dürüstçe özür dile",
+    "effects": {
+     "stats": {
+      "sosyal": 1
+     },
+     "skills": {
+      "empati": 2
+     }
+    },
+    "result": "Önce kızdı, sonra güldü: \"Haklısın ama, gerçekten geç kalıyorum.\"",
+    "honest": true
+   },
+   {
+    "text": "\"Telefonumu kardeşim aldı\" yaz",
+    "effects": {
+     "stats": {
+      "itibar": -1
+     }
+    },
+    "result": "Kardeşin olmadığını o da biliyordu."
+   }
+  ]
+ },
+ {
+  "id": "gps_gol",
+  "rarity": "common",
+  "icon": "🗺️",
+  "title": "Navigasyon",
+  "cond": {
+   "age": [
+    18,
+    75
+   ]
+  },
+  "once": true,
+  "text": "Navigasyon \"kısa yol\" dedi: önce toprak yol, sonra tarla, en sonunda bir göl kenarı. Ördekler sana bakıyor.",
+  "options": [
+   {
+    "text": "Ördeklere simit at, manzaranın tadını çıkar",
+    "effects": {
+     "stats": {
+      "mutluluk": 4
+     }
+    },
+    "result": "Toplantıya geç kaldın ama hayatının en güzel gün batımını gördün."
+   },
+   {
+    "text": "Haritayı kendin oku",
+    "effects": {
+     "skills": {
+      "doga": 1
+     },
+     "stats": {
+      "disiplin": 1
+     }
+    },
+    "result": "Eski usul harita okumak işe yaradı. Bir daha teknolojiye bu kadar güvenmeyeceksin."
+   }
+  ]
+ },
+ {
+  "id": "dugun_yanlis_masa",
+  "rarity": "common",
+  "icon": "💒",
+  "title": "Yanlış düğün",
+  "cond": {
+   "age": [
+    18,
+    65
+   ]
+  },
+  "once": true,
+  "text": "Düğünde yarım saattir oturuyorsun, gelini hiç tanımıyorsun. Sonra fark ettin: yan salondaki düğünmüş.",
+  "options": [
+   {
+    "text": "Madem geldin: gelini öv, halaya katıl",
+    "effects": {
+     "stats": {
+      "mutluluk": 4,
+      "sosyal": 2
+     },
+     "friend": 1
+    },
+    "result": "Gelinin dayısı seni çok sevdi, bayramda aradı."
+   },
+   {
+    "text": "Sessizce sıvış",
+    "effects": {
+     "stats": {
+      "mutluluk": 1
+     }
+    },
+    "result": "Kapıda takı toplayan teyze \"nereye?\" diye arkandan bağırdı."
+   }
+  ]
+ },
+ {
+  "id": "aile_grubu",
+  "rarity": "common",
+  "icon": "🌹",
+  "title": "Aile grubu",
+  "cond": {
+   "age": [
+    14,
+    60
+   ]
+  },
+  "cooldown": 14,
+  "text": "Aile WhatsApp grubunda anneannen her sabah 07.00'de parlak güllü bir \"Hayırlı cumalar\" görseli atıyor. Bugün salı.",
+  "options": [
+   {
+    "text": "Kalp bırak, \"sana da anneanne\" yaz",
+    "effects": {
+     "stats": {
+      "mutluluk": 2
+     }
+    },
+    "result": "Anneannen sesli mesajla teşekkür etti: 4 dakika 12 saniye."
+   },
+   {
+    "text": "Grubu sessize al",
+    "effects": {
+     "stats": {
+      "mutluluk": 1,
+      "sosyal": -1
+     }
+    },
+    "result": "Bir hafta sonra 847 okunmamış mesajın vardı. Hepsi güllü."
+   }
+  ]
+ },
+ {
+  "id": "kopek_odev",
+  "rarity": "common",
+  "icon": "🐕",
+  "title": "Köpek ödevi yedi",
+  "cond": {
+   "age": [
+    7,
+    13
+   ]
+  },
+  "once": true,
+  "text": "Bu sefer gerçekten oldu: köpeğiniz ödevini yedi. Öğretmen bu bahaneyi 30 yıldır duyuyor.",
+  "options": [
+   {
+    "text": "Kanıt olarak çiğnenmiş sayfaları götür",
+    "effects": {
+     "stats": {
+      "mutluluk": 3,
+      "sosyal": 1
+     }
+    },
+    "result": "Öğretmen sayfalara baktı, güldü ve sınıfa okudu. Köpeğin artık okulda ünlü."
+   },
+   {
+    "text": "Ödevi gece yeniden yaz",
+    "effects": {
+     "stats": {
+      "disiplin": 2
+     },
+     "skills": {
+      "dil": 1
+     }
+    },
+    "result": "İkinci hâli birincisinden daha iyi oldu. Köpeğe teşekkür borçlusun."
+   }
+  ]
+ },
+ {
+  "id": "asansor_lahmacun",
+  "rarity": "common",
+  "icon": "🛗",
+  "title": "Asansörde mahsur",
+  "cond": {
+   "age": [
+    16,
+    75
+   ]
+  },
+  "once": true,
+  "text": "Asansör iki kat arasında durdu. Yanında hiç konuşmadığın komşun ve bir koli sıcak lahmacun var.",
+  "options": [
+   {
+    "text": "Lahmacunları paylaşalım",
+    "effects": {
+     "stats": {
+      "mutluluk": 4,
+      "sosyal": 2
+     },
+     "friend": 1
+    },
+    "result": "40 dakika sonra kapı açıldığında en yakın komşu dostunu bulmuştun."
+   },
+   {
+    "text": "Alarm düğmesine aralıksız bas",
+    "effects": {
+     "stats": {
+      "mutluluk": -1
+     }
+    },
+    "result": "Kapıcı geldi, kapıyı açtı, \"bir kere basmak yeterdi\" dedi."
+   }
+  ]
+ },
+ {
+  "id": "farkli_ayakkabi",
+  "rarity": "common",
+  "icon": "👟",
+  "title": "Tek tek ayakkabı",
+  "cond": {
+   "age": [
+    8,
+    15
+   ]
+  },
+  "once": true,
+  "text": "Okula bir ayağında spor ayakkabı, öbüründe terlikle geldin. Öğle arasına kadar kimse fark etmedi.",
+  "options": [
+   {
+    "text": "\"Yeni moda bu\" diye savun",
+    "effects": {
+     "stats": {
+      "sosyal": 2,
+      "mutluluk": 2
+     },
+     "karizma": 0.5
+    },
+    "result": "Ertesi gün sınıfta üç kişi tek tek ayakkabıyla geldi."
+   },
+   {
+    "text": "Kantinin arkasına saklan",
+    "effects": {
+     "stats": {
+      "mutluluk": -1
+     }
+    },
+    "result": "Nöbetçi öğretmen seni orada buldu ve kendi yedek ayakkabısını verdi."
+   }
+  ]
+ },
+ {
+  "id": "oto_duzeltme",
+  "rarity": "common",
+  "icon": "📱",
+  "title": "Otomatik düzeltme",
+  "cond": {
+   "age": [
+    16,
+    50
+   ]
+  },
+  "once": true,
+  "text": "Annene \"Geliyorum anne\" yazdın, telefon \"Gelinim anne\" yaptı. Annen akrabaları aramaya başladı bile.",
+  "options": [
+   {
+    "text": "Gülerek ara, düzelt",
+    "effects": {
+     "stats": {
+      "mutluluk": 3
+     }
+    },
+    "result": "Annen biraz hayal kırıklığına uğradı. Teyzen ise \"ben zaten anlamıştım\" dedi."
+   },
+   {
+    "text": "Bir süre böyle kalsın",
+    "effects": {
+     "stats": {
+      "mutluluk": 2
+     },
+     "homeStress": 3
+    },
+    "result": "Ertesi gün kapıda baklava tepsisiyle üç teyze vardı."
+   }
+  ]
+ },
+ {
+  "id": "komsu_matkap",
+  "rarity": "common",
+  "icon": "🔨",
+  "title": "Pazar sabahı matkap",
+  "cond": {
+   "age": [
+    20,
+    75
+   ]
+  },
+  "cooldown": 12,
+  "text": "Üst kattaki komşu yine pazar sabahı 08.00'de matkapla duvar deliyor. Üç aydır ne asıyor, kimse bilmiyor.",
+  "options": [
+   {
+    "text": "Kapısını çal, bir kutu tatlıyla rica et",
+    "effects": {
+     "skills": {
+      "empati": 2
+     },
+     "friend": 1,
+     "stats": {
+      "mutluluk": 1
+     }
+    },
+    "result": "Meğer tek başına kendi kitaplığını yapıyormuş. Sana da bir raf yaptı."
+   },
+   {
+    "text": "Sen de sabah 07.00'de davul çal",
+    "effects": {
+     "stats": {
+      "mutluluk": 3,
+      "itibar": -1
+     }
+    },
+    "result": "Apartman toplantısında ikiniz de uyarı aldınız. Ama artık pazarlar sessiz."
+   },
+   {
+    "text": "Kulaklık tak, uyumaya çalış",
+    "effects": {
+     "stats": {
+      "mutluluk": -1
+     }
+    },
+    "result": "Rüyanda bile matkap sesi vardı."
+   }
+  ]
+ },
+ {
+  "id": "dogum_gunu_unut",
+  "rarity": "common",
+  "icon": "🎂",
+  "title": "Kimin doğum günü?",
+  "cond": {
+   "age": [
+    25,
+    65
+   ],
+   "hasJob": true
+  },
+  "once": true,
+  "text": "Ofise pasta geldi. \"Kimin doğum günü?\" diye sordun. Herkes sana bakıyor.",
+  "options": [
+   {
+    "text": "Kendi doğum gününü unuttuğunu itiraf et",
+    "effects": {
+     "stats": {
+      "mutluluk": 4,
+      "sosyal": 2
+     }
+    },
+    "result": "Bu hikâye ofiste yıllarca anlatıldı. Her yıl biri sana takvim hediye ediyor."
+   },
+   {
+    "text": "\"Test ettim sizi\" de",
+    "effects": {
+     "stats": {
+      "mutluluk": 2
+     }
+    },
+    "result": "Kimse inanmadı ama pasta çok güzeldi."
+   }
+  ]
  }
 ]

@@ -38,6 +38,9 @@ export function genitive(w) {
   return `${w}'${endsV ? 'n' : ''}${h}n`;
 }
 const MAT = () => L('Matematik', 'Math');
+// Yüzdenin iyelik eki, sayının okunuşuna göre: %10'u, %20'si, %25'i, %40'ı, %100'ü
+const ONES_EK = ['', 'i', 'si', 'ü', 'ü', 'i', 'sı', 'si', 'i', 'u'], TENS_EK = ['', 'u', 'si', 'u', 'ı', 'si', 'ı', 'i', 'i', 'ı'];
+const pctEk = p => p % 100 === 0 ? 'ü' : p % 10 ? ONES_EK[p % 10] : TENS_EK[(p / 10) % 10];
 
 // ——— Matematik ———
 const M = {
@@ -59,7 +62,7 @@ const M = {
     return Q(`basamak:${n}:${i}`, MAT(), L(`${num(n)} sayısında ${i + 1}. soldaki rakamın basamak değeri kaçtır?`, `In ${num(n)}, what is the place value of digit number ${i + 1} from the left?`), val, pool.map(String), L('Birler, onlar, yüzler, binler.', 'Ones, tens, hundreds, thousands.'));
   },
   bolme: r => { const b = r.int(3, 12), a = r.int(3, 15); return Q(`bolme:${a * b}:${b}`, MAT(), `${a * b} ÷ ${b} = ?`, a, wrongNum(r, a, [-2, -1, 1, 2, 3])); },
-  yuzde: r => { const p = r.pick([5, 10, 15, 20, 25, 30, 40, 50, 75]), n = r.pick([40, 60, 80, 120, 160, 200, 240, 300, 400, 500]); return Q(`yuzde:${n}:${p}`, MAT(), L(`${n} sayısının %${p}'i kaçtır?`, `What is ${p}% of ${n}?`), n * p / 100, wrongNum(r, n * p / 100, [-10, -5, 5, 10, 2, -2])); },
+  yuzde: r => { const p = r.pick([5, 10, 15, 20, 25, 30, 40, 50, 75]), n = r.pick([40, 60, 80, 120, 160, 200, 240, 300, 400, 500]); return Q(`yuzde:${n}:${p}`, MAT(), L(`${n} sayısının %${p}'${pctEk(p)} kaçtır?`, `What is ${p}% of ${n}?`), n * p / 100, wrongNum(r, n * p / 100, [-10, -5, 5, 10, 2, -2])); },
   ebob: r => { const g = r.int(2, 9), a = g * r.int(2, 7), b = g * r.int(2, 7); const e = gcd(a, b); if (a === b) return M.ekok(r); return Q(`ebob:${a}:${b}`, MAT(), L(`EBOB(${a}, ${b}) = ?`, `GCD(${a}, ${b}) = ?`), e, wrongNum(r, e, [-1, 1, 2, -2, e]), L('Ortak bölenlerin en büyüğü.', 'The greatest common divisor.')); },
   ekok: r => { const a = r.int(3, 12), b = r.int(3, 12); const k = a * b / gcd(a, b); return Q(`ekok:${a}:${b}`, MAT(), L(`EKOK(${a}, ${b}) = ?`, `LCM(${a}, ${b}) = ?`), k, uniq([a * b === k ? k + a : a * b, k + a, k - b > 0 ? k - b : k + 2 * b, k * 2], k), L('Ortak katların en küçüğü.', 'The least common multiple.')); },
   kesir: r => { const d = r.pick([4, 5, 6, 8, 10, 12]), a = r.int(1, d - 2), b = r.int(1, d - a - 1); return Q(`kesir:${a}:${b}:${d}`, MAT(), `${a}/${d} + ${b}/${d} = ?`, `${a + b}/${d}`, [`${a + b}/${d * 2}`, `${a * b}/${d}`, `${a + b + 1}/${d}`], L('Paydalar eşitse paylar toplanır.', 'With equal denominators, add the numerators.')); },
@@ -170,19 +173,131 @@ const E1 = {
   mevsim: r => { const i = r.int(0, 3); const [e, tr, en] = SEASONS[i]; return Q(`m1:${i}`, L('Hayat Bilgisi', 'Life Skills'), L(`${e} Bu resim hangi mevsimi anlatır?`, `${e} Which season is this?`), TR() ? tr : en, SEASONS.filter((_, k) => k !== i).map(x => TR() ? x[1] : x[2])); },
 };
 
+// ——— Fen ve günlük hayat problemleri: formülle üretilir, her biri yüzlerce farklı soru verir.
+// İpucu (h) formülü öğretir: yanlış yapan, doğrusunu görüp sonraki soruda kullanır.
+const FIZ = () => L('Fizik', 'Physics'), KIM = () => L('Kimya', 'Chemistry'), BIY = () => L('Biyoloji', 'Biology'),
+  COG = () => L('Coğrafya', 'Geography'), FIN = () => L('Finans', 'Finance');
+const opts = (ans, alts, unit = '') => [`${ans}${unit}`, uniq(alts.map(v => `${v}${unit}`), `${ans}${unit}`)];
+const F2 = {
+  hiz: r => { const v = r.pick([40, 50, 60, 72, 80, 90, 100, 120]), t = r.int(2, 6); const [a, w] = opts(v * t, [v + t, v * (t + 1), v * t / 2, v * t + 10], ' km');
+    return Q(`fz_hiz:${v}:${t}`, FIZ(), L(`Saatte ${v} km hızla giden bir otobüs ${t} saatte kaç km yol alır?`, `A bus travelling at ${v} km/h covers how many km in ${t} hours?`), a, w, L('Yol = hız × zaman', 'Distance = speed × time')); },
+  zaman: r => { const v = r.pick([60, 80, 90, 100, 120]), t = r.int(2, 7); const [a, w] = opts(t, [t + 1, t - 1, t * 2, t + 2], L(' saat', ' h'));
+    return Q(`fz_zaman:${v}:${t}`, FIZ(), L(`${v * t} km yolu saatte ${v} km hızla giden araç kaç saatte alır?`, `How many hours does a car at ${v} km/h need for ${v * t} km?`), a, w, L('Zaman = yol ÷ hız', 'Time = distance ÷ speed')); },
+  yogunluk: r => { const d = r.pick([0.8, 1, 2, 2.7, 7.8, 11.3]), V = r.pick([10, 20, 50, 100]); const m = Math.round(d * V * 10) / 10;
+    return Q(`fz_yog:${d}:${V}`, FIZ(), L(`Kütlesi ${dec(m)} g, hacmi ${V} cm³ olan cismin yoğunluğu kaç g/cm³'tür?`, `An object of ${dec(m)} g and ${V} cm³: density in g/cm³?`), dec(d), [dec(d * 2), dec(m), dec(Math.round(V / m * 100) / 100), dec(d + 1)], L('Yoğunluk = kütle ÷ hacim', 'Density = mass ÷ volume')); },
+  kuvvet: r => { const m = r.int(2, 20), a = r.int(2, 10); const [x, w] = opts(m * a, [m + a, m * a * 2, m * (a + 1), Math.max(1, m * a - 10)], ' N');
+    return Q(`fz_f:${m}:${a}`, FIZ(), L(`${m} kg kütleli cisme ${a} m/s² ivme kazandırmak için kaç N kuvvet gerekir?`, `What force (N) gives a ${m} kg mass an acceleration of ${a} m/s²?`), x, w, L('F = m × a', 'F = m × a')); },
+  basinc: r => { const F = r.pick([100, 200, 300, 400, 600, 800, 1000]), A = r.pick([2, 4, 5, 10]); const [x, w] = opts(F / A, [F * A, F / A * 2, F / A + 10, F - A], ' Pa');
+    return Q(`fz_p:${F}:${A}`, FIZ(), L(`${F} N ağırlık ${A} m² yüzeye yayılırsa basınç kaç pascal olur?`, `A ${F} N weight spread over ${A} m² gives what pressure in pascals?`), x, w, L('Basınç = kuvvet ÷ yüzey alanı', 'Pressure = force ÷ area')); },
+  is: r => { const F = r.int(5, 50) * 2, d = r.int(2, 12); const [x, w] = opts(F * d, [F + d, F * d * 2, F * (d - 1), F * d + 5], ' J');
+    return Q(`fz_w:${F}:${d}`, FIZ(), L(`${F} N kuvvetle bir kutu ${d} m itilirse kaç joule iş yapılır?`, `Pushing a box ${d} m with ${F} N does how many joules of work?`), x, w, L('İş = kuvvet × yol', 'Work = force × distance')); },
+  kinetik: r => { const m = r.pick([2, 4, 6, 8, 10, 20]), v = r.pick([2, 3, 4, 5, 6, 10]); const E = m * v * v / 2; const [x, w] = opts(E, [m * v, m * v * v, E / 2, E + m], ' J');
+    return Q(`fz_ek:${m}:${v}`, FIZ(), L(`${m} kg kütleli cisim ${v} m/s hızla gidiyor. Kinetik enerjisi kaç joule?`, `A ${m} kg object moves at ${v} m/s. Its kinetic energy in joules?`), x, w, L('Ek = ½ × m × v²', 'KE = ½ × m × v²')); },
+  potansiyel: r => { const m = r.int(1, 12), h = r.int(2, 20); const [x, w] = opts(m * 10 * h, [m * h, m * 10 * h * 2, m * 10 + h, m * 9 * h + 1], ' J');
+    return Q(`fz_ep:${m}:${h}`, FIZ(), L(`${m} kg kütle ${h} m yükseğe çıkarıldı. Kazandığı potansiyel enerji? (g = 10 m/s²)`, `A ${m} kg mass is lifted ${h} m. Potential energy gained? (g = 10 m/s²)`), x, w, L('Ep = m × g × h', 'PE = m × g × h')); },
+  dalga: r => { const f = r.pick([2, 4, 5, 10, 20, 50]), l = r.pick([0.5, 1, 2, 3, 4]); const v = Math.round(f * l * 10) / 10;
+    return Q(`fz_dalga:${f}:${l}`, FIZ(), L(`Frekansı ${f} Hz, dalga boyu ${dec(l)} m olan dalganın hızı kaç m/s?`, `A wave of ${f} Hz and wavelength ${dec(l)} m travels at how many m/s?`), dec(v), [dec(f + l), dec(f / l), dec(v * 2), dec(v + 1)], L('Hız = frekans × dalga boyu', 'Speed = frequency × wavelength')); },
+  simsek: r => { const t = r.int(2, 12); const [x, w] = opts(t * 340, [t * 300, t * 34, t * 3400, t * 340 + 340], ' m');
+    return Q(`fz_simsek:${t}`, FIZ(), L(`Şimşeği gördükten ${t} saniye sonra gök gürültüsünü duydun. Fırtına yaklaşık kaç metre uzakta? (ses 340 m/s)`, `You hear thunder ${t} s after the lightning. About how far is the storm? (sound 340 m/s)`), x, w, L('Işık neredeyse anında gelir; uzaklık = ses hızı × süre', 'Light arrives almost at once; distance = speed of sound × time')); },
+  sicaklik: r => { const c = r.pick([-10, 0, 10, 20, 25, 30, 37, 40, 100]); const f = c * 9 / 5 + 32; const t = r.int(0, 1);
+    if (t) return Q(`fz_k:${c}`, FIZ(), L(`${c} °C kaç kelvindir?`, `${c} °C is how many kelvin?`), `${c + 273} K`, [`${c + 237} K`, `${c - 273} K`, `${c + 373} K`], L('K = °C + 273', 'K = °C + 273'));
+    return Q(`fz_f:${c}`, FIZ(), L(`${c} °C kaç Fahrenheit'tır?`, `${c} °C is how many °F?`), `${dec(f)} °F`, [`${dec(f + 10)} °F`, `${dec(c * 2)} °F`, `${dec(c + 32)} °F`].filter(x => x !== `${dec(f)} °F`), L('°F = °C × 9/5 + 32', '°F = °C × 9/5 + 32')); },
+  seri: r => { const a = r.int(2, 20), b = r.int(2, 20); const [x, w] = opts(a + b, [a * b, Math.abs(a - b) || a + b + 2, Math.round(a * b / (a + b))], ' Ω');
+    return Q(`fz_seri:${a}:${b}`, FIZ(), L(`${a} Ω ve ${b} Ω'luk iki direnç seri bağlandı. Eşdeğer direnç?`, `${a} Ω and ${b} Ω resistors in series. Equivalent resistance?`), x, w, L('Seri bağlamada dirençler toplanır', 'In series, resistances add up')); },
+  paralel: r => { const [a, b] = r.pick([[6, 3], [4, 4], [12, 6], [10, 10], [20, 5], [6, 12], [30, 15]]); const p = a * b / (a + b); const [x, w] = opts(dec(p), [a + b, dec(p * 2), Math.abs(a - b) + 1], ' Ω');
+    return Q(`fz_par:${a}:${b}`, FIZ(), L(`${a} Ω ve ${b} Ω'luk iki direnç paralel bağlandı. Eşdeğer direnç?`, `${a} Ω and ${b} Ω resistors in parallel. Equivalent resistance?`), x, w, L('Paralelde: R = (R1 × R2) ÷ (R1 + R2)', 'In parallel: R = (R1 × R2) ÷ (R1 + R2)')); },
+  kaldirac: r => { const F1 = r.pick([10, 20, 30, 40, 60]), d1 = r.int(1, 4), d2 = r.pick([1, 2, 3, 4, 5, 6].filter(x => (F1 * d1) % x === 0)); const F2v = F1 * d1 / d2; const [x, w] = opts(F2v, [F1, F1 * d2, F2v * 2, F2v + 10], ' N');
+    return Q(`fz_kal:${F1}:${d1}:${d2}`, FIZ(), L(`Kaldıraçta destekten ${d1} m uzaktaki ${F1} N'luk yükü, destekten ${d2} m uzaktan kaç N kuvvetle dengelersin?`, `On a lever, a ${F1} N load sits ${d1} m from the pivot. What force ${d2} m from the pivot balances it?`), x, w, L('Kuvvet × kol = yük × kol', 'Effort × arm = load × arm')); },
+};
+const MOLAR = [['H₂O', 18], ['CO₂', 44], ['O₂', 32], ['CH₄', 16], ['NH₃', 17], ['NaOH', 40], ['CaCO₃', 100], ['N₂', 28], ['HCl', 36.5], ['C₆H₁₂O₆', 180]];
+const K2 = {
+  mol: r => { const [f, M] = r.pick(MOLAR), n = r.pick([0.5, 1, 2, 3, 4]); const m = M * n;
+    return Q(`km_mol:${f}:${n}`, KIM(), L(`${dec(m)} g ${f} kaç moldür? (${f} = ${dec(M)} g/mol)`, `How many moles is ${dec(m)} g of ${f}? (${f} = ${dec(M)} g/mol)`), dec(n), [dec(n * 2), dec(n + 1), dec(m), dec(n / 2 === n ? n + 3 : n / 2)].filter(x => x !== dec(n)), L('Mol = kütle ÷ mol kütlesi', 'Moles = mass ÷ molar mass')); },
+  molarite: r => { const n = r.pick([0.5, 1, 2, 3]), V = r.pick([0.25, 0.5, 1, 2]); const M = n / V;
+    return Q(`km_M:${n}:${V}`, KIM(), L(`${dec(n)} mol tuz ${dec(V)} L suda çözüldü. Derişim kaç mol/L?`, `${dec(n)} mol of salt dissolved in ${dec(V)} L of water. Concentration in mol/L?`), dec(M), [dec(n * V), dec(M * 2), dec(M + 1), dec(V)].filter(x => x !== dec(M)), L('Molarite = mol ÷ litre', 'Molarity = moles ÷ litres')); },
+  ph: r => { const x = r.int(1, 6); const acid = r.chance(0.5); const p = acid ? x : 14 - x;
+    return Q(`km_ph:${x}:${acid}`, KIM(), acid ? L(`[H⁺] = 10⁻${x} M olan çözeltinin pH değeri kaçtır?`, `A solution has [H⁺] = 10⁻${x} M. What is its pH?`) : L(`[OH⁻] = 10⁻${x} M olan çözeltinin pH değeri kaçtır? (25 °C)`, `A solution has [OH⁻] = 10⁻${x} M. What is its pH? (25 °C)`),
+      p, wrongNum(r, p, [-2, -1, 1, 2, 3]), acid ? L('pH = −log[H⁺]', 'pH = −log[H⁺]') : L('pOH = −log[OH⁻], pH = 14 − pOH', 'pOH = −log[OH⁻], pH = 14 − pOH')); },
+  notron: r => { const [sym, Z, A] = r.pick([['C', 6, 12], ['C', 6, 14], ['O', 8, 16], ['Na', 11, 23], ['Mg', 12, 24], ['Cl', 17, 35], ['Cl', 17, 37], ['Ca', 20, 40], ['Fe', 26, 56], ['U', 92, 238], ['N', 7, 14], ['Al', 13, 27]]);
+    return Q(`km_n:${sym}${A}`, KIM(), L(`Atom numarası ${Z}, kütle numarası ${A} olan ${sym} atomunda kaç nötron vardır?`, `A ${sym} atom has atomic number ${Z} and mass number ${A}. How many neutrons?`), A - Z, uniq([A, Z, A + Z, A - Z + 2], A - Z), L('Nötron = kütle numarası − atom numarası', 'Neutrons = mass number − atomic number')); },
+  gaz: r => { const P1 = r.pick([1, 2, 3, 4]), V1 = r.pick([2, 4, 6, 8, 12]), P2 = r.pick([1, 2, 3, 4, 6].filter(x => x !== P1 && (P1 * V1) % x === 0)); if (!P2) return K2.notron(r); const V2 = P1 * V1 / P2;
+    return Q(`km_gaz:${P1}:${V1}:${P2}`, KIM(), L(`Sabit sıcaklıkta ${P1} atm basınçta ${V1} L olan gazın basıncı ${P2} atm'ye çıkarsa hacmi kaç L olur?`, `At constant temperature, a gas of ${V1} L at ${P1} atm is brought to ${P2} atm. New volume in L?`), dec(V2), [dec(V1), dec(V2 * 2), dec(V1 * P2), dec(V2 + 1)].filter(x => x !== dec(V2)), L('Boyle: P1 × V1 = P2 × V2', 'Boyle: P1 × V1 = P2 × V2')); },
+  yuzde: r => { const tuz = r.pick([5, 10, 15, 20, 25, 40]), su = [45, 90, 60, 80, 75, 160].find(x => (tuz * 100) % (tuz + x) === 0) ?? 95; const p = Math.round(tuz * 1000 / (tuz + su)) / 10;
+    return Q(`km_yz:${tuz}:${su}`, KIM(), L(`${tuz} g tuz ${su} g suda çözülüyor. Kütlece yüzde derişim?`, `${tuz} g of salt dissolved in ${su} g of water. Concentration by mass?`), `%${dec(p)}`, [`%${dec(Math.round(tuz * 1000 / su) / 10)}`, `%${tuz}`, `%${dec(p * 2)}`], L('Yüzde = çözünen ÷ (çözünen + çözücü) × 100', 'Percent = solute ÷ (solute + solvent) × 100')); },
+};
+const B2 = {
+  dna: r => { const bases = 'ATGC'; let s = ''; for (let i = 0; i < 6; i++) s += bases[r.int(0, 3)]; const comp = [...s].map(c => ({ A: 'T', T: 'A', G: 'C', C: 'G' })[c]).join('');
+    const rev = [...comp].reverse().join(''), same = s, swap = [...s].map(c => ({ A: 'G', G: 'A', T: 'C', C: 'T' })[c]).join('');
+    return Q(`by_dna:${s}`, BIY(), L(`DNA zincirinin bir kolu ${s}. Karşı kolu hangisidir?`, `One strand of DNA reads ${s}. Which is the opposite strand?`), comp, uniq([rev, same, swap], comp), L('A, T ile; G, C ile eşleşir', 'A pairs with T; G pairs with C')); },
+  punnett: r => { const cases = [['Aa × Aa', 'aa', 25], ['Aa × aa', 'aa', 50], ['AA × aa', 'aa', 0], ['Aa × Aa', 'AA', 25], ['Aa × Aa', 'Aa', 50], ['AA × Aa', 'AA', 50]]; const [cross, g, p] = r.pick(cases);
+    return Q(`by_pun:${cross}:${g}`, BIY(), L(`${cross} çaprazlamasında yavrunun ${g} genotipli olma olasılığı?`, `In an ${cross} cross, the chance of an ${g} offspring?`), `%${p}`, uniq(['%0', '%25', '%50', '%75', '%100'], `%${p}`).slice(0, 3), L('Punnett karesini çiz: dört kutudan kaçında bu genotip var?', 'Draw a Punnett square: in how many of the four boxes is this genotype?')); },
+  kromozom: r => { const [sp, n] = r.pick([['İnsan', 46], ['Köpek', 78], ['Kedi', 38], ['Bezelye', 14], ['Meyve sineği', 8], ['Patates', 48]]); const mit = r.chance(0.5);
+    const spE = { 'İnsan': 'Human', 'Köpek': 'Dog', 'Kedi': 'Cat', 'Bezelye': 'Pea', 'Meyve sineği': 'Fruit fly', 'Patates': 'Potato' }[sp];
+    return Q(`by_kr:${sp}:${mit}`, BIY(), L(`${sp} vücut hücresinde ${n} kromozom vardır. ${mit ? 'Mitozla' : 'Mayozla'} oluşan hücrede kaç kromozom olur?`, `A ${spE.toLowerCase()} body cell has ${n} chromosomes. How many in a cell made by ${mit ? 'mitosis' : 'meiosis'}?`), mit ? n : n / 2, uniq([n, n / 2, n * 2, n + 2], mit ? n : n / 2), L('Mitoz aynı sayıyı korur, mayoz yarıya indirir', 'Mitosis keeps the number, meiosis halves it')); },
+  besin: r => { const kcal = r.pick([[2, 4], [3, 9], [1, 4]]); const [g, per] = [r.int(10, 60), kcal[1]]; const name = per === 9 ? L('yağ', 'fat') : L(r.pick(['karbonhidrat', 'protein']), r.pick(['carbohydrate', 'protein']));
+    return Q(`by_kcal:${g}:${per}`, BIY(), L(`${g} g ${name} yaklaşık kaç kalori verir?`, `About how many calories are in ${g} g of ${name}?`), g * per, uniq([g * (per === 9 ? 4 : 9), g, g * per * 2, g + per], g * per).slice(0, 3), L('1 g karbonhidrat ve protein 4, 1 g yağ 9 kalori', '1 g of carbohydrate or protein is 4 kcal, 1 g of fat is 9')); },
+};
+const G2 = {
+  olcek: r => { const sc = r.pick([10000, 25000, 50000, 100000, 200000, 500000]), cm = r.int(2, 12); const km = cm * sc / 100000;
+    return Q(`cg_olc:${sc}:${cm}`, COG(), L(`1:${num(sc)} ölçekli haritada ${cm} cm, gerçekte kaç km'dir?`, `On a 1:${num(sc)} map, ${cm} cm is how many km in reality?`), `${dec(km)} km`, uniq([dec(km * 10), dec(km / 10), dec(km + cm)].map(v => `${v} km`), `${dec(km)} km`), L('Harita uzunluğu × ölçek paydası = gerçek uzunluk (cm → km için 100.000\'e böl)', 'Map length × scale = real length (divide cm by 100,000 for km)')); },
+  saat: r => { const d = r.pick([15, 30, 45, 60, 75, 90, 120]), east = r.chance(0.5), h0 = r.int(8, 14); const dh = d / 15; const h1 = east ? h0 + dh : h0 - dh;
+    return Q(`cg_saat:${d}:${east}:${h0}`, COG(), L(`Bir yerde saat ${h0}:00 iken, ${d}° ${east ? 'doğusundaki' : 'batısındaki'} yerde saat kaçtır?`, `When it is ${h0}:00 somewhere, what time is it ${d}° to the ${east ? 'east' : 'west'}?`), `${h1}:00`, uniq([`${east ? h0 - dh : h0 + dh}:00`, `${h0 + d / 10}:00`, `${h0}:00`], `${h1}:00`), L('Her 15° boylam 1 saat; doğu ileri, batı geri', 'Every 15° of longitude is 1 hour; east is ahead, west behind')); },
+  yogunluk: r => { const km2 = r.pick([100, 200, 500, 1000, 2500]), d = r.pick([20, 50, 80, 120, 300]); const pop = km2 * d;
+    return Q(`cg_nf:${km2}:${d}`, COG(), L(`${num(km2)} km² alanda ${num(pop)} kişi yaşıyor. Nüfus yoğunluğu (kişi/km²)?`, `${num(pop)} people live on ${num(km2)} km². Population density per km²?`), d, uniq([d * 2, d / 2, d + 10, km2], d), L('Yoğunluk = nüfus ÷ alan', 'Density = population ÷ area')); },
+};
+const FN = {
+  kdv: r => { const p = r.pick([100, 250, 400, 500, 750, 1000, 1200, 2500]) * (TR() ? 1 : 1); const v = p * 1.2;
+    return Q(`fn_kdv:${p}`, FIN(), L(`KDV hariç ${num(p)} 🪙 olan ürüne %20 KDV eklenince fiyatı ne olur?`, `An item is ${num(p)} 🪙 before 20% sales tax. What is the price with tax?`), num(v), [num(p + 20), num(p * 2), num(p * 1.02)], L('Fiyat × 1,20', 'Price × 1.20')); },
+  indirim: r => { const p = r.pick([200, 400, 600, 800, 1500, 2000]), d = r.pick([10, 20, 25, 30, 40, 50]); const v = p * (100 - d) / 100;
+    return Q(`fn_ind:${p}:${d}`, FIN(), L(`${num(p)} 🪙 fiyatlı montta %${d} indirim var. Kaça alırsın?`, `A ${num(p)} 🪙 coat is ${d}% off. What do you pay?`), num(v), uniq([num(p - d), num(p * d / 100), num(v - 50)], num(v)), L('İndirimli fiyat = fiyat × (100 − indirim) ÷ 100', 'Sale price = price × (100 − discount) ÷ 100')); },
+  bilesik: r => { const p = r.pick([10000, 20000, 50000, 100000]), i = r.pick([10, 20, 25, 50]); const v = Math.round(p * (1 + i / 100) ** 2);
+    return Q(`fn_bil:${p}:${i}`, FIN(), L(`${num(p)} 🪙, yıllık %${i} bileşik faizle 2 yılda ne olur?`, `${num(p)} 🪙 at ${i}% compound interest a year: how much after 2 years?`), num(v), uniq([num(p * (1 + 2 * i / 100)), num(p * (1 + i / 100)), num(v + p * i / 100)], num(v)), L('Bileşik faizde faiz de faiz kazanır: P × (1 + i)²', 'With compound interest, interest earns interest: P × (1 + i)²')); },
+  reel: r => { const n = r.pick([20, 30, 40, 45, 50]), inf = r.pick([10, 15, 20, 25, 30, 35, 40, 45, 50, 55, 60].filter(x => x !== n)); const re = n - inf;
+    return Q(`fn_reel:${n}:${inf}`, FIN(), L(`Mevduatın %${n} getirdi, enflasyon %${inf} oldu. Yaklaşık reel getirin?`, `Your deposit earned ${n}%, inflation was ${inf}%. Roughly what is your real return?`), `%${re}`, uniq([`%${n}`, `%${n + inf}`, `%${inf}`], `%${re}`), L('Reel getiri ≈ faiz − enflasyon. Eksi ise paran eridi.', 'Real return ≈ interest − inflation. If negative, your money shrank.')); },
+  birimFiyat: r => { const g1 = r.pick([500, 750, 1000]), p1 = r.pick([60, 80, 90, 120]), g2 = r.pick([1500, 2000, 2500, 3000]), p2 = Math.round(p1 * g2 / g1 * r.pick([0.8, 0.9, 1.1, 1.2]));
+    const u1 = p1 / g1, u2 = p2 / g2; const a = u1 < u2 ? L(`${g1} g'lık`, `the ${g1} g pack`) : L(`${g2} g'lık`, `the ${g2} g pack`);
+    return Q(`fn_bf:${g1}:${p1}:${g2}:${p2}`, FIN(), L(`${g1} g'lık paket ${p1} 🪙, ${g2} g'lık paket ${p2} 🪙. Gramı hangisinde daha ucuz?`, `A ${g1} g pack costs ${p1}, a ${g2} g pack costs ${p2}. Which is cheaper per gram?`), a, [L('İkisi aynı', 'They are the same'), L(`${g1} g'lık`, `the ${g1} g pack`), L(`${g2} g'lık`, `the ${g2} g pack`), L('Hesaplanamaz', "Can't tell")].filter(x => x !== a), L('Fiyatı gramaja böl, birim fiyatları karşılaştır', 'Divide price by weight and compare unit prices')); },
+  taksit: r => { const p = r.pick([12000, 24000, 36000, 60000]), n = r.pick([6, 12]), f = r.pick([10, 20, 30]); const tot = p * (1 + f / 100), m = tot / n;
+    return Q(`fn_tak:${p}:${n}:${f}`, FIN(), L(`${num(p)} 🪙 fiyatlı telefonu ${n} taksitle alırsan toplam %${f} vade farkı ödüyorsun. Aylık taksit?`, `A ${num(p)} 🪙 phone in ${n} instalments costs ${f}% extra in total. Monthly payment?`), num(m), uniq([num(p / n), num(tot), num(m * 2)], num(m)), L('Toplam = fiyat × (1 + vade farkı); taksit = toplam ÷ ay', 'Total = price × (1 + extra); instalment = total ÷ months')); },
+  butce: r => { const inc = r.pick([30000, 40000, 50000, 60000]), rent = r.pick([25, 30, 35, 40]); const v = inc * rent / 100;
+    return Q(`fn_but:${inc}:${rent}`, FIN(), L(`Aylık gelirin ${num(inc)} 🪙; kiraya gelirinin %${rent}'ini veriyorsun. Kira kaç 🪙?`, `You earn ${num(inc)} 🪙 a month and spend ${rent}% of it on rent. How much is rent?`), num(v), uniq([num(inc / rent), num(v * 2), num(inc - v)], num(v)), L('Yüzde = tutar × oran ÷ 100', 'Percent = amount × rate ÷ 100')); },
+};
+const M2 = {
+  daire: r => { const rr = r.int(2, 10); const t = r.chance(0.5); const v = t ? 3 * rr * rr : 2 * 3 * rr;
+    return Q(`m2_dai:${rr}:${t}`, MAT(), L(`Yarıçapı ${rr} cm olan dairenin ${t ? 'alanı' : 'çevresi'} kaç cm${t ? '²' : ''}? (π = 3)`, `A circle has radius ${rr} cm. Its ${t ? 'area' : 'circumference'} in cm${t ? '²' : ''}? (π = 3)`), v, uniq([t ? 2 * 3 * rr : 3 * rr * rr, v * 2, rr * rr, v + 3], v), L('Alan = πr², çevre = 2πr', 'Area = πr², circumference = 2πr')); },
+  silindir: r => { const rr = r.int(1, 5), h = r.int(2, 10); const v = 3 * rr * rr * h;
+    return Q(`m2_sil:${rr}:${h}`, MAT(), L(`Yarıçapı ${rr} cm, yüksekliği ${h} cm silindirin hacmi kaç cm³? (π = 3)`, `A cylinder of radius ${rr} cm and height ${h} cm: volume in cm³? (π = 3)`), v, uniq([3 * rr * h, 2 * 3 * rr * h, v * 2, rr * rr * h], v), L('Hacim = πr²h', 'Volume = πr²h')); },
+  isci: r => { const n = r.pick([2, 3, 4, 6]), d = r.pick([6, 8, 12, 24]), m = r.pick([2, 3, 4, 6, 8, 12].filter(x => x !== n && (n * d) % x === 0)); if (!m) return M2.daire(r); const v = n * d / m;
+    return Q(`m2_isci:${n}:${d}:${m}`, MAT(), L(`${n} usta bir duvarı ${d} günde örüyor. Aynı hızla ${m} usta kaç günde örer?`, `${n} builders finish a wall in ${d} days. How many days for ${m} builders at the same pace?`), v, uniq([d * m / n, d, v + 1, v * 2], v), L('Ters orantı: usta × gün sabittir', 'Inverse proportion: builders × days stays the same')); },
+  yas: r => { const k = r.int(5, 15), m = r.pick([3, 4]), y = r.int(3, 10); const anne = k * m;
+    return Q(`m2_yas:${k}:${m}:${y}`, MAT(), L(`Annenin yaşı kızının yaşının ${m} katı. Kız ${k} yaşında. ${y} yıl sonra ikisinin yaşları toplamı kaç olur?`, `A mother is ${m} times her daughter's age. The daughter is ${k}. What is the sum of their ages in ${y} years?`), anne + k + 2 * y, uniq([anne + k + y, anne + k, anne + 2 * y, anne + k + 2 * y + 2], anne + k + 2 * y), L('İkisi de aynı sürede yaşlanır: toplam 2 × yıl artar', 'Both age by the same amount: the sum grows by 2 × years')); },
+  kar: r => { const al = r.pick([100, 200, 400, 500, 800]), p = r.pick([10, 20, 25, 40, 50]); const sat = al * (100 + p) / 100;
+    return Q(`m2_kar:${al}:${p}`, MAT(), L(`${al} 🪙'ye alınan mal %${p} kârla kaça satılır?`, `Goods bought for ${al} 🪙 are sold at a ${p}% profit. Selling price?`), sat, uniq([al + p, al * p / 100, sat + 10, al * 2], sat), L('Satış = alış × (100 + kâr) ÷ 100', 'Price = cost × (100 + profit) ÷ 100')); },
+  karsilasma: r => { const v1 = r.pick([40, 50, 60, 70]), v2 = r.pick([50, 60, 80, 90]), t = r.int(1, 4);
+    return Q(`m2_ks:${v1}:${v2}:${t}`, MAT(), L(`Aralarında ${(v1 + v2) * t} km olan iki araç saatte ${v1} ve ${v2} km hızla birbirine doğru çıkıyor. Kaç saat sonra karşılaşırlar?`, `Two cars ${(v1 + v2) * t} km apart drive towards each other at ${v1} and ${v2} km/h. When do they meet (hours)?`), t, uniq([t + 1, t * 2, Math.max(1, t - 1), t + 2], t), L('Birbirine yaklaşırken hızlar toplanır', 'Approaching each other, speeds add up')); },
+  geometrik: r => { const a = r.int(1, 5), q = r.pick([2, 3]); const s = [a, a * q, a * q * q, a * q ** 3];
+    return Q(`m2_geo:${a}:${q}`, MAT(), L(`Sırada hangi sayı gelir? ${s.join(', ')}, ?`, `What comes next? ${s.join(', ')}, ?`), a * q ** 4, uniq([a * q ** 3 + a * q, a * q ** 4 + q, a * q ** 3 * 2 + 1], a * q ** 4), L('Her sayı bir öncekinin sabit katı', 'Each number is a fixed multiple of the one before')); },
+};
+
 // Seviye → üreticiler (tekrar yazmak ağırlık verir). Belirli bir ülkeye özgü sorular yok; tarih ve edebiyat dünya geneli.
 const BY_LEVEL = {
   ilkokul1: [E1.topla, E1.topla, E1.cikar, E1.cikar, E1.say, E1.sira, E1.buyuk, E1.kose, E1.gun, E1.mevsim],
   ilkokul: [M.topla, M.cikar, M.carpim, M.problem, M.problem, M.basamak, M.bolme, TT.esAnlam, TT.zitAnlam, TT.atasozu, TT.gezegen],
   ortaokul: [M.bolme, M.yuzde, M.ebob, M.ekok, M.kesir, M.tamsayi, M.alan, M.us, M.karekok, M.ortalama, M.oran,
-    TT.baskent, TT.yabanci, TT.yabanci, TT.esAnlam, TT.zitAnlam, TT.atasozu, TT.element, TT.organ, TT.tarih, TT.gezegen],
+    TT.baskent, TT.yabanci, TT.yabanci, TT.esAnlam, TT.zitAnlam, TT.atasozu, TT.element, TT.organ, TT.tarih, TT.gezegen,
+    F2.hiz, F2.zaman, F2.yogunluk, F2.sicaklik, F2.simsek, F2.seri, K2.notron, B2.dna, B2.kromozom, B2.besin, G2.olcek, G2.saat, G2.yogunluk,
+    M2.daire, M2.yas, M2.kar, M2.geometrik, FN.indirim, FN.butce],
   lise: [M.denklem, M.kok, M.log, M.fonk, M.dizi, M.olasilik, M.pisagor, M.aci, M.kombin, M.zam, M.us,
-    TT.baskent, TT.baskentTers, TT.yabanci, TT.yabanci, TT.element, TT.elementNo, TT.eser, TT.tarih, TT.tarihSira, TT.organ, TT.birim],
+    TT.baskent, TT.baskentTers, TT.yabanci, TT.yabanci, TT.element, TT.elementNo, TT.eser, TT.tarih, TT.tarihSira, TT.organ, TT.birim,
+    F2.kuvvet, F2.basinc, F2.is, F2.kinetik, F2.potansiyel, F2.dalga, F2.seri, F2.paralel, F2.kaldirac, F2.sicaklik,
+    K2.mol, K2.molarite, K2.ph, K2.notron, K2.gaz, K2.yuzde, B2.dna, B2.punnett, B2.kromozom, G2.saat, G2.olcek,
+    M2.silindir, M2.isci, M2.karsilasma, M2.geometrik, FN.bilesik, FN.reel],
   genel: [M.yuzde, M.zam, M.faiz, M.denklem, M.olasilik, M.ortalama,
-    TT.baskent, TT.baskentTers, TT.para, TT.eser, TT.tarih, TT.tarih, TT.tarihSira, TT.atasozu, TT.yabanci, TT.birim, TT.organ],
+    TT.baskent, TT.baskentTers, TT.para, TT.eser, TT.tarih, TT.tarih, TT.tarihSira, TT.atasozu, TT.yabanci, TT.birim, TT.organ,
+    FN.kdv, FN.indirim, FN.bilesik, FN.reel, FN.birimFiyat, FN.taksit, FN.butce, M2.isci, M2.kar, M2.karsilasma, F2.hiz, F2.simsek, B2.besin, G2.saat],
   tip: [P.etkenGrup, P.etken, P.ilacSinif, P.ilacTers, P.lab, P.lab, P.vitamin, P.bulgu, P.dozKilo, P.surup, P.infuzyon, P.vki, TT.organ],
   ehliyet: [P.levha, P.levha, P.levhaTers, P.parca, P.parcaTers, P.ilkYardim, P.ilkYardim, P.takip, P.yakit],
-  usta: [P.alet, P.aletTers, P.terim, P.terim, P.ohm, P.guc, P.boya, P.fayans, P.beton],
+  usta: [P.alet, P.aletTers, P.terim, P.terim, P.ohm, P.guc, P.boya, P.fayans, P.beton, F2.seri, F2.paralel, F2.kaldirac, F2.basinc, M2.isci, M2.silindir],
 };
 export const genLevels = Object.keys(BY_LEVEL);
 

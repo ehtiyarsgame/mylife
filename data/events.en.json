@@ -3157,5 +3157,493 @@
     "fail": "The landlord wouldn't budge."
    }
   ]
+ },
+ "sirket_grev": {
+  "title": "Strike",
+  "text": "Your workers have unionised and want a raise. Production has stopped and orders are waiting.",
+  "options": [
+   {
+    "text": "Sit down and give a fair raise",
+    "result": "You reached a deal. Your costs went up, but your staff trusts you."
+   },
+   {
+    "text": "Refuse and wait it out",
+    "result": "The waiting began…",
+    "success": "The strike ended after a few days, but the factory feels cold.",
+    "fail": "The strike dragged on for weeks; you lost your biggest customer."
+   },
+   {
+    "text": "Fire the strikers",
+    "result": "You ended up in court and your name made bad headlines."
+   }
+  ]
+ },
+ "is_kazasi": {
+  "title": "Workplace accident",
+  "text": "One of your staff fell from a high shelf in the warehouse and was injured. An inspector is on the way.",
+  "options": [
+   {
+    "text": "Pay for the treatment and rebuild safety from scratch",
+    "result": "Your worker recovered. The inspector held up your new measures as an example."
+   },
+   {
+    "text": "Leave it to the insurance and get back to work",
+    "result": "The inspector walked into the warehouse…",
+    "success": "The inspection went fine, but something still bothers you.",
+    "fail": "The inspector found the missing safeguards: a heavy fine and your name in the news."
+   }
+  ]
+ },
+ "kilit_calisan": {
+  "title": "Your best employee is leaving",
+  "text": "Your sales manager got an offer at twice the pay from a rival. Half your customers know them personally.",
+  "options": [
+   {
+    "text": "Match the offer",
+    "result": "They stayed. It cost a lot, but your customers stayed too."
+   },
+   {
+    "text": "Make them a partner",
+    "result": "Now they treat the company as their own; sales picked up."
+   },
+   {
+    "text": "Let them go, someone else will come",
+    "result": "They left and took several big customers with them."
+   }
+  ]
+ },
+ "aile_sirketi_kuzen": {
+  "title": "Your cousin wants a job",
+  "text": "Your aunt calls: her son is looking for work. \"You're family, you'll find him a desk,\" she says. Your cousin knows nothing about the business.",
+  "options": [
+   {
+    "text": "Hire him",
+    "result": "Your cousin shows up around noon every day, but your aunt is delighted."
+   },
+   {
+    "text": "Politely say no",
+    "result": "Your aunt didn't speak to you at the holiday dinner."
+   },
+   {
+    "text": "Let him start as an intern",
+    "result": "Your cousin turned out surprisingly hard-working. Maybe all he needed was a chance."
+   }
+  ]
+ },
+ "siber_saldiri": {
+  "title": "Ransomware",
+  "text": "This morning the computers would not start. A message on the screen: \"We have your data. Pay and you get it back.\"",
+  "options": [
+   {
+    "text": "Pay the ransom",
+    "result": "Your data came back… for now. You hear that those who pay get targeted again."
+   },
+   {
+    "text": "Restore from backup and report it to the police",
+    "result": "The IT team worked through the night…",
+    "success": "The backups were intact! You were up and running in two days.",
+    "fail": "The backups were broken too. You worked with pen and paper for weeks."
+   },
+   {
+    "text": "Tell your customers openly",
+    "result": "Your honesty was appreciated, but some customers got nervous."
+   }
+  ]
+ },
+ "hissedar_baskisi": {
+  "title": "Investor pressure",
+  "text": "Your investor is impatient: \"Either we double in size this year or I pull my stake.\"",
+  "options": [
+   {
+    "text": "Floor it and grow aggressively",
+    "result": "New branches, new debts. If it goes well, a record year; if not, a big crash."
+   },
+   {
+    "text": "Say you'll grow slowly and safely",
+    "result": "The investor grumbled but stayed. You sleep well."
+   },
+   {
+    "text": "Buy back their stake",
+    "result": "The coffers are empty, but the company is entirely yours again."
+   }
+  ]
+ },
+ "kartel_teklif": {
+  "title": "Price-fixing deal",
+  "text": "At a secret meeting your rivals suggest: \"Let's all raise prices together, everybody wins.\"",
+  "options": [
+   {
+    "text": "Join the deal",
+    "result": "Hands were shaken…",
+    "success": "For a year everyone profited. Except your conscience.",
+    "fail": "The competition authority showed up: a huge fine and a badly wounded business."
+   },
+   {
+    "text": "Refuse and keep your prices low",
+    "result": "Customers noticed: everyone raised prices but you."
+   }
+  ]
+ },
+ "viral_sikayet": {
+  "title": "Viral complaint",
+  "text": "A customer's complaint video was watched millions of times overnight.",
+  "options": [
+   {
+    "text": "Apologise at once and make it right",
+    "result": "Your apology video spread too; people said \"that's how it's done.\""
+   },
+   {
+    "text": "Try to silence it with lawyers",
+    "result": "Trying to silence it only made the video bigger."
+   },
+   {
+    "text": "Ignore it",
+    "result": "A week later you thought it had passed; sales say otherwise."
+   }
+  ]
+ },
+ "maas_odeyememe": {
+  "title": "Payday",
+  "text": "Payments from customers are late and the till can't cover salaries. Payday is tomorrow.",
+  "options": [
+   {
+    "text": "Pay them from your own savings",
+    "result": "Nobody noticed. You did: in hard times, you're the boss."
+   },
+   {
+    "text": "Delay salaries a week and explain",
+    "result": "They grumbled but understood. A week later everyone was paid."
+   },
+   {
+    "text": "Let a few people go",
+    "result": "The till breathed again. You couldn't sleep that night."
+   }
+  ]
+ },
+ "fuar_firsati": {
+  "title": "International trade fair",
+  "text": "A stand at the big fair in Europe is expensive, but it means new markets.",
+  "options": [
+   {
+    "text": "Open a stand with your best products",
+    "result": "The fair doors opened…",
+    "success": "You got orders from three new countries!",
+    "fail": "Business cards collected, no orders came. Maybe next year."
+   },
+   {
+    "text": "Focus on the home market this year",
+    "result": "You stayed on the road you know."
+   }
+  ]
+ },
+ "zengin_onyargi": {
+  "title": "\"Daddy's money\"",
+  "text": "Whatever you do, the class says \"he's rich anyway, his father sorts it out.\" Even your successes don't count as yours.",
+  "options": [
+   {
+    "text": "Work harder to prove yourself",
+    "result": "When you came first, even the most jealous ones clapped."
+   },
+   {
+    "text": "Buy everyone gifts to be liked",
+    "result": "They took the gifts. They kept talking behind your back too."
+   },
+   {
+    "text": "Don't let it get to you, find real friends",
+    "result": "You learned who loves you, not your money."
+   }
+  ]
+ },
+ "aile_isi_baskisi": {
+  "title": "The family firm is waiting for you",
+  "text": "Your father is preparing to retire: \"The company is yours, start tomorrow.\" But you have a very different dream.",
+  "options": [
+   {
+    "text": "Join the family business",
+    "result": "Good pay, a big desk. Sometimes you look at your old dreams and sigh."
+   },
+   {
+    "text": "Choose your own path",
+    "result": "Your father didn't speak for days. Then one evening he said, \"I'm proud of you.\""
+   },
+   {
+    "text": "Try it for a year, then decide",
+    "result": "In a year you'll know your mind better."
+   }
+  ]
+ },
+ "sahte_dost": {
+  "title": "A new best friend",
+  "text": "A \"best buddy\" you met three months ago wants a big sum from you for an amazing business idea.",
+  "options": [
+   {
+    "text": "Give it, maybe it really works",
+    "result": "You wired the money…",
+    "success": "Unbelievable, but it worked! Your buddy was real.",
+    "fail": "The money and the buddy both vanished. Their phone is off."
+   },
+   {
+    "text": "Ask to see the business plan first",
+    "result": "The \"plan\" turned out to be an arrow drawn on a napkin."
+   },
+   {
+    "text": "Politely decline",
+    "result": "After that they called you less and less. Telling."
+   }
+  ]
+ },
+ "gosteris_baskisi": {
+  "title": "Keeping up appearances",
+  "text": "Everyone around you just bought the newest car. The talk at the club is always the same: \"You still drive that?\"",
+  "options": [
+   {
+    "text": "Buy one too",
+    "result": "Everyone stared as you drove out. Nobody sees the instalments."
+   },
+   {
+    "text": "Stay loyal to your car",
+    "result": "Your old car brought you home safely once again."
+   },
+   {
+    "text": "Use the money to set up a scholarship fund",
+    "result": "At the club they no longer talk about your car but about the kids you put through school."
+   }
+  ]
+ },
+ "zabita_ceza": {
+  "title": "Municipal police",
+  "text": "The municipal police fined your stall: your street-trading permit is missing. The fine is a week's takings.",
+  "options": [
+   {
+    "text": "Pay the fine and get your permit",
+    "result": "Now you have your permit; at the next check you can hold your head high."
+   },
+   {
+    "text": "Pack up and set up on another street",
+    "result": "You packed up the stall…",
+    "success": "The new corner turned out even busier!",
+    "fail": "They caught you there too; this time your goods went with the fine."
+   }
+  ]
+ },
+ "tefeci": {
+  "title": "The bank said no",
+  "text": "You need capital to grow, but the bank said \"no collateral.\" A local \"big brother\" offers a loan at sky-high interest.",
+  "options": [
+   {
+    "text": "Borrow from the loan shark",
+    "result": "You took the money; now the clock is ticking…",
+    "success": "You bought, you sold, you paid it back on time. Never again, you said.",
+    "fail": "The interest doubled every month. You sold everything to pay it off."
+   },
+   {
+    "text": "Refuse and grow slowly with savings",
+    "result": "Slow, but you owe nobody."
+   },
+   {
+    "text": "Join the co-op and apply for a microloan",
+    "result": "A small but honest loan came through, and you made new trader friends too."
+   }
+  ]
+ },
+ "akraba_sermaye": {
+  "title": "Your uncle's savings",
+  "text": "Your uncle holds out the money he saved for years: \"Take it, son, open your shop. Pay me back when you earn.\"",
+  "options": [
+   {
+    "text": "Take it with thanks",
+    "result": "Your uncle's eyes filled up. Now you carry two people's dream."
+   },
+   {
+    "text": "I can't, that's your retirement",
+    "result": "Your uncle was proud: \"With that head you'll get rich.\""
+   }
+  ]
+ },
+ "amca_borcu": {
+  "title": "Your uncle's loan",
+  "text": "You remember the capital you took from your uncle years ago. He never asked, but his pension doesn't stretch.",
+  "options": [
+   {
+    "text": "Pay it back with interest",
+    "result": "Your uncle set the money aside for his grandchildren's schooling. He hugged you and cried."
+   },
+   {
+    "text": "Wait a little longer",
+    "result": "Your uncle said nothing. You feel ashamed every holiday."
+   }
+  ]
+ },
+ "kedi_mail": {
+  "title": "The cat's email",
+  "text": "Your cat walked across the keyboard and your boss received an email with the subject \"jjjjjjjkkkkkk;;;;;\".",
+  "options": [
+   {
+    "text": "Write \"I apologise on behalf of my cat\"",
+    "result": "Your boss replied: \"We're considering your cat for promotion, its reports are shorter than yours.\""
+   },
+   {
+    "text": "Say you were hacked",
+    "result": "IT examined your computer for two days. Nobody asked the cat."
+   }
+  ]
+ },
+ "mikrofon_acik": {
+  "title": "Mic on",
+  "text": "Your microphone was on during the online meeting. 40 people heard you belting out a song while washing the dishes.",
+  "options": [
+   {
+    "text": "Say \"I take requests at the next meeting\"",
+    "result": "The general manager requested a song. The stage at the company's New Year party is yours."
+   },
+   {
+    "text": "Turn off the camera and vanish forever",
+    "result": "Next day in the lift someone quietly hummed the same song."
+   }
+  ]
+ },
+ "yanlis_kisi_mesaj": {
+  "title": "Wrong person",
+  "text": "The message you wrote about your friend… you sent to your friend. The blue ticks are already on.",
+  "options": [
+   {
+    "text": "Call right away and apologise honestly",
+    "result": "They got angry, then laughed: \"You're right though, I am always late.\""
+   },
+   {
+    "text": "Text \"my sibling took my phone\"",
+    "result": "They knew perfectly well you don't have a sibling."
+   }
+  ]
+ },
+ "gps_gol": {
+  "title": "Navigation",
+  "text": "The satnav said \"shortcut\": first a dirt road, then a field, finally the shore of a lake. The ducks are staring at you.",
+  "options": [
+   {
+    "text": "Feed the ducks and enjoy the view",
+    "result": "You were late for the meeting but saw the most beautiful sunset of your life."
+   },
+   {
+    "text": "Read the map yourself",
+    "result": "Old-school map reading worked. You won't trust technology that much again."
+   }
+  ]
+ },
+ "dugun_yanlis_masa": {
+  "title": "Wrong wedding",
+  "text": "You've been sitting at the wedding for half an hour and don't know the bride at all. Then it hits you: it's the wedding in the hall next door.",
+  "options": [
+   {
+    "text": "Since you're here, praise the bride and join the dancing",
+    "result": "The bride's uncle liked you so much he called you on the holidays."
+   },
+   {
+    "text": "Slip away quietly",
+    "result": "The aunt collecting the gifts at the door shouted \"Where are you going?\" after you."
+   }
+  ]
+ },
+ "aile_grubu": {
+  "title": "Family group chat",
+  "text": "In the family WhatsApp group, your grandma posts a shiny rose \"Happy Friday\" picture at 7 a.m. every morning. Today is Tuesday.",
+  "options": [
+   {
+    "text": "Leave a heart and write \"you too, grandma\"",
+    "result": "Grandma thanked you with a voice message: 4 minutes 12 seconds."
+   },
+   {
+    "text": "Mute the group",
+    "result": "A week later you had 847 unread messages. All of them with roses."
+   }
+  ]
+ },
+ "kopek_odev": {
+  "title": "The dog ate the homework",
+  "text": "This time it really happened: your dog ate your homework. The teacher has heard that excuse for 30 years.",
+  "options": [
+   {
+    "text": "Bring the chewed pages as evidence",
+    "result": "The teacher looked, laughed and read them to the class. Your dog is now famous at school."
+   },
+   {
+    "text": "Rewrite it overnight",
+    "result": "The second version came out better than the first. You owe the dog a thank-you."
+   }
+  ]
+ },
+ "asansor_lahmacun": {
+  "title": "Stuck in the lift",
+  "text": "The lift stopped between floors. With you: a neighbour you've never spoken to and a box of hot lahmacun.",
+  "options": [
+   {
+    "text": "Let's share the lahmacun",
+    "result": "When the door opened 40 minutes later, you had found your closest neighbour friend."
+   },
+   {
+    "text": "Press the alarm button nonstop",
+    "result": "The caretaker came, opened the door and said \"once would have been enough.\""
+   }
+  ]
+ },
+ "farkli_ayakkabi": {
+  "title": "Odd shoes",
+  "text": "You came to school with a trainer on one foot and a slipper on the other. Nobody noticed until lunch.",
+  "options": [
+   {
+    "text": "Insist \"it's the new fashion\"",
+    "result": "The next day three kids came to class in odd shoes."
+   },
+   {
+    "text": "Hide behind the canteen",
+    "result": "The teacher on duty found you there and lent you their spare shoes."
+   }
+  ]
+ },
+ "oto_duzeltme": {
+  "title": "Autocorrect",
+  "text": "You texted your mum \"On my way, mum\" and autocorrect made it \"Getting married, mum\". She has already started calling the relatives.",
+  "options": [
+   {
+    "text": "Call laughing and set it straight",
+    "result": "Mum was a little disappointed. Your aunt said \"I knew it all along.\""
+   },
+   {
+    "text": "Let it ride for a while",
+    "result": "The next day three aunts were at the door with trays of baklava."
+   }
+  ]
+ },
+ "komsu_matkap": {
+  "title": "Sunday morning drill",
+  "text": "The upstairs neighbour is drilling the wall at 8 a.m. on a Sunday again. Nobody knows what they've been hanging for three months.",
+  "options": [
+   {
+    "text": "Knock with a box of sweets and ask nicely",
+    "result": "Turns out they're building their own bookcase. They made you a shelf too."
+   },
+   {
+    "text": "Play the drums at 7 a.m. yourself",
+    "result": "At the residents' meeting you both got a warning. But Sundays are quiet now."
+   },
+   {
+    "text": "Put on headphones and try to sleep",
+    "result": "Even in your dream there was a drill."
+   }
+  ]
+ },
+ "dogum_gunu_unut": {
+  "title": "Whose birthday?",
+  "text": "A cake arrived at the office. You asked \"Whose birthday is it?\" Everyone is looking at you.",
+  "options": [
+   {
+    "text": "Admit you forgot your own birthday",
+    "result": "The story was told in the office for years. Every year someone gives you a calendar."
+   },
+   {
+    "text": "Say \"I was testing you\"",
+    "result": "Nobody believed you, but the cake was great."
+   }
+  ]
  }
 }
