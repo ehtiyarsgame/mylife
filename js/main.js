@@ -9,6 +9,7 @@ import './ui/screens.js';
 import { lang, loadDict, installHooks } from './core/i18n.js';
 import { DEV } from './config.js';
 import { initAds } from './core/admob.js';
+import { scheduleReturn, clearReturn } from './core/notify.js';
 
 const t0 = performance.now();
 // Çeviri katmanı: kart metinlerini (koşullar Türkçe metinden hesaplandıktan sonra) değiştirir
@@ -68,7 +69,9 @@ async function boot() {
       if (app.screen !== 'title') { go('title'); return; }
       Cap.Plugins.App.minimizeApp();
     });
-    Cap.Plugins.App.addListener('pause', () => save());
+    Cap.Plugins.App.addListener('pause', () => { save(); scheduleReturn(app.life, app.meta); });
+    Cap.Plugins.App.addListener('resume', () => clearReturn());
+    clearReturn();
   }
   if ('serviceWorker' in navigator && location.protocol.startsWith('http') && !location.hostname.match(/^(localhost|127\.)/)) {
     navigator.serviceWorker.register('sw.js').catch(() => {});

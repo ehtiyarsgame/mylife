@@ -23,6 +23,7 @@ import { SPOUSE_TRAITS } from '../sim/partner.js';
 import { DOMAINS, atRisk, domainsDone } from '../sim/balance.js';
 import { progress } from './missions.js';
 import { fortune } from '../sim/fortune.js';
+import { askPermissionOnce } from '../core/notify.js';
 
 const S = () => app.life;
 let ticker = null;
@@ -288,6 +289,8 @@ async function finishYear(render) {
   await summarySheet(sum);
   if (sum.died) { go('death'); return; }
   if (sum.stageChanged) await stageBanner(sum.stageTo);
+  // ilk yılı bitiren oyuncuya bir kez: enerji dolunca haber verelim mi?
+  askPermissionOnce(app.meta).then(save);
   render();
   await F.afterAction(render);
 }

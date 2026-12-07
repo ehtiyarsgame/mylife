@@ -20,6 +20,7 @@ import './pack_teen.js';
 import './pack_adult.js';
 import './pack_military.js';
 import './repair.js';
+import './pack_skill.js';
 import './content_more.js'; // en sonda: diğer oyunların havuzlarını genişletir
 import './content_more2.js';
 import './content_more3.js';

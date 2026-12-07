@@ -129,14 +129,11 @@ route('create', (root, opts = {}) => {
 });
 
 async function tutorial() {
+  // Kısa tutulur: oyuncu okumaya değil oynamaya geldi. Ayrıntıları oyun içinde, sırası gelince öğrenir.
   const pages = [
-    ['⚡', 'Enerji', 'Her eylem enerji harcar. Enerji gerçek zamanda dolar — oyun kapalıyken bile. Günde birkaç kez girip hayatına devam et.'],
-    ['🎯', 'Eylem puanı (EP)', 'Her yıl yaşına göre eylem puanın var. Hepsini iyi ya da kötü eylemlere harcadığında yıl tamamlanır. Harcanmayan EP sonraki yıla aktarılmaz.'],
-    ['🎮', 'Mini oyunlar', 'Çoğu eylem bir mini oyunla oynanır. Karakterinin becerisi oyunu kolaylaştırır ama senin becerin de önemli! İstersen hızlıca geçebilirsin.'],
-    ['🃏', 'Olay kartları', 'Yıl içinde olay kartları açılır: sıradan, nadir, epik ve EFSANEVİ. Efsanevi fırsatlar ancak emek verdiğin alanlarda çıkar.'],
-    ['🚪', 'Kapılar', 'Meslekler sırayla açılan kapılardan oluşur. Kapı kapanırsa yol bitmez: tekrar dene ya da yan yola geç.'],
-    ['🏠', 'Ailen ve evin', 'Ailenin bir kasası, geliri ve gideri var. Aile zordaysa çalışıp destek ol; yoksa faturalar, kira, icra… sorunlar kademe kademe açılır. İş hayatında maaş, mesaiye gittiğin kadar yatar.'],
-    ['⏳', 'Kendi temponda', 'Oyun kapalıyken enerjin dolmaya devam eder, hayatın kaldığı yerden seni bekler. Acele yok: istediğin zaman gel, bir yıl daha yaşa.'],
+    ['🎮', 'Hayatını oyna', 'Her yıl birkaç eylem seç; çoğu bir mini oyunla oynanır. Ne kadar iyi oynarsan hayatın o kadar iyi gider. Eylem puanın bitince yıl tamamlanır.'],
+    ['🃏', 'Hayat sürprizlerle dolu', 'Olay kartları, fırsatlar, krizler, komik anlar… Kararların seni değiştirir. Emek verdiğin alanda efsanevi fırsatlar çıkar.'],
+    ['⚡', 'Enerji', 'Eylemler enerji harcar; enerji oyun kapalıyken de dolar. Günde birkaç kez gel, bir yıl daha yaşa.'],
   ];
   for (let i = 0; i < pages.length; i++) {
     const [e, t, d] = pages[i];
