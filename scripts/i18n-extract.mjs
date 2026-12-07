@@ -1,9 +1,10 @@
+import { pathToFileURL, fileURLToPath } from 'node:url';
 // Kaynak koddaki ekranda görünen Türkçe metinleri çıkarır → çeviri anahtarları.
 // Kullanım: node scripts/i18n-extract.mjs [--missing en]   (eksik çevirileri listeler)
 import { readFileSync, readdirSync } from 'node:fs';
 import { join } from 'node:path';
 
-const ROOT = new URL('..', import.meta.url).pathname;
+const ROOT = fileURLToPath(new URL('..', import.meta.url));
 const DIRS = ['js/ui', 'js/sim', 'js/minigames', 'js/core', 'js'];
 const SKIP = new Set(['js/minigames/engines3.js', 'js/minigames/engines4.js', 'js/minigames/pack_baby.js', 'js/minigames/pack_kid.js', 'js/minigames/pack_teen.js', 'js/minigames/pack_jobs.js', 'js/minigames/pack_adult.js', 'js/minigames/pack_military.js', 'js/minigames/repair.js', 'js/minigames/kb.js', 'js/minigames/content_more.js', 'js/minigames/content_more2.js', 'js/minigames/content_more3.js', 'js/sim/qdata.js', 'js/sim/qgen.js', 'js/i18n', 'js/sim/names.js', 'js/core/i18n.js']);
 
@@ -115,7 +116,7 @@ if (process.argv[1] && process.argv[1].endsWith('i18n-extract.mjs')) {
   const keys = extract();
   const lang = process.argv.includes('--missing') ? process.argv[process.argv.indexOf('--missing') + 1] : null;
   if (lang) {
-    const { DICT } = await import(join(ROOT, `js/i18n/${lang}.js`));
+    const { DICT } = await import(pathToFileURL(join(ROOT, `js/i18n/${lang}.js`)).href);
     const miss = [...keys].filter(([k]) => !(k in DICT));
     const byFile = {};
     for (const [k, f] of miss) (byFile[f] ||= []).push(k);

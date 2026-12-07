@@ -16,6 +16,7 @@ export const AD_LIMITS = {
   reroll:   { perDay: 30, label: 'Başlangıç zarını yeniden at (3 reklam)' },
   abandon:  { perDay: 30, label: 'Hayatı silip yeniden başla (3 reklam)' },
   revive:   { perDay: 30, label: 'İkinci şans (3 reklam)' },
+  fortune:  { perDay: 6,  label: 'Gelecek yılın falı' },
 };
 
 let provider = null; // async (kind) => boolean

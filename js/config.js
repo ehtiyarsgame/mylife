@@ -42,10 +42,10 @@ export const CONFIG = {
 
   // Ekonomi (§9) — 2026 TL
   inflation: [0.03, 0.08],
-  livingCost: [ // aylık, yaş eşiği
-    { age: 35, cost: 45000 },
-    { age: 25, cost: 30000 },
-    { age: 18, cost: 12000 },
+  livingCost: [ // aylık, yaş eşiği: kendi evini geçindiren birinin kirası, faturası, mutfağı, ulaşımı
+    { age: 35, cost: 46000 },
+    { age: 25, cost: 34000 },
+    { age: 18, cost: 24000 },
     { age: 15, cost: 3000 },
   ],
   // Haftalık cep harçlığı (2026 TL), yaş bandına göre: [0–5, 6–9, 10–13, 14–17]

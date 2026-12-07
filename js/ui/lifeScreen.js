@@ -22,6 +22,7 @@ import { homeBudget, homeNeed, giveToFamily, livingHome, stressLabel, nextStep, 
 import { SPOUSE_TRAITS } from '../sim/partner.js';
 import { DOMAINS, atRisk, domainsDone } from '../sim/balance.js';
 import { progress } from './missions.js';
+import { fortune } from '../sim/fortune.js';
 
 const S = () => app.life;
 let ticker = null;
@@ -193,6 +194,20 @@ function yearCard(render) {
   if (risk.length) card.append(h('div.task', { style: { borderColor: '#ff8a5b', background: 'rgba(255,138,91,.08)' } },
     h('span', { style: { fontSize: '22px' } }, '⚖️'),
     h('div.grow', {}, h('b', {}, T('İhmal etme: {x}', { x: risk.map(r => `${r.icon} ${T(r.name)}`).join(', ') })), h('div.tiny.muted', {}, risk.map(r => `${r.name}: ${r.neglect}. yıl olacak`).join(' · ') + '. Yıl sonunda bedeli var!'))));
+  // Gelecek yılın falı: ücretsiz hâlinde yalnızca kaç şeyin yaklaştığı görünür, ne oldukları bir reklamla açılır
+  const fal = !infant && s.age >= 8 ? (y.fortune || fortune(s)) : [];
+  if (fal.length) {
+    const open = !!y.fortune;
+    card.append(h('div.task', { style: { borderColor: '#7c5cff', background: 'rgba(124,92,255,.10)' } },
+      h('span', { style: { fontSize: '22px' } }, '🔮'),
+      h('div.grow', {},
+        h('b', {}, open ? T('Falın açıldı') : T('Önünde {n} şey var…', { n: fal.length })),
+        open ? h('div.col', { style: { gap: '4px', marginTop: '4px' } }, ...fal.map(f => h('div.tiny', {}, f.icon + ' ' + T(f.text))))
+          : h('div.tiny.muted', {}, fal.map(f => f.icon + ' ' + T(f.vague)).join(' · '))),
+      open ? null : btn('📺 Falına bak', () => guard(async () => {
+        if (await F.watchAd('fortune')) { y.fortune = fortune(s); save(); sfx.legend?.(); render(); }
+      }), 'gold sm')));
+  }
   const pend = Y.pendingEventCount(s);
   if (pend > 0 && !infant) card.append(h('div.task', { style: { borderColor: '#b36bff', background: 'rgba(179,107,255,.1)' } }, h('span', { style: { fontSize: '22px' } }, '🃏'), h('b.grow', {}, `${pend} olay kartı seni bekliyor`), btn('Aç', () => guard(() => F.afterAction(render)), 'sm')));
   if (infant) {

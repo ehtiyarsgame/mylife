@@ -201,7 +201,7 @@ export function performAction(s, id, perf = 60) {
   if (a.train === 'liderlik' || (a.stats && a.stats.sosyal)) growCharisma(s, 0.35 * (0.6 + perf / 125));
   if (a.work && s.career.job) {
     const j = s.career.job; j.perfSum += perf; j.perfN++;
-    if (a.bonusSalary) { const e = JOBS[j.id].salary * levelMult(j) * 12 * a.bonusSalary * s.priceIndex; s.money += e; out.lines.push(`+${fmt(e)} fazla mesai`); }
+    if (a.bonusSalary) { const e = JOBS[j.id].salary * payMult(j) * 12 * a.bonusSalary * s.priceIndex; s.money += e; out.lines.push(`+${fmt(e)} fazla mesai`); }
     if (JOBS[j.id].farm) j.farmSum = (j.farmSum || 0) + perf;
   }
   if (a.perfBonus && s.career.job) { s.career.job.perfSum += a.perfBonus * 2; }
@@ -424,6 +424,20 @@ export function chooseDept(s, id) {
 
 // ——————————————————— İŞ & KAPILAR ———————————————————
 export const levelMult = j => JOBS[j.id].levels[Math.min(j.level, JOBS[j.id].levels.length - 1)][1];
+// Tecrübe: işe yeni başlayan düşük maaşla girer (deneme, staj), yıllar geçtikçe maaşı reel olarak artar.
+// 0. yıl ×0,75 · 1. yıl ×0,85 · 2. yıl ×0,93 · 3. yıl ×1 · sonra yılda +%2,5, en çok ×1,3
+export const expMult = j => { const e = j.exp || 0; return e < 1 ? 0.75 : e < 2 ? 0.85 : e < 3 ? 0.93 : Math.min(1.3, 1 + (e - 3) * 0.025); };
+export const payMult = j => levelMult(j) * expMult(j);
+// İşten çıkarılma riski (yıllık, normal bir yılda). Krizde katlanır; kamu işi güvencelidir.
+const LAYOFF = { genel: 0.035, tuccar: 0.04, muhendis: 0.03, doktor: 0.008, usta: 0.04, ciftci: 0, futbol: 0 };
+const PUBLIC_JOBS = ['memur', 'polis', 'ogretmen'];
+// Beklenmedik masraflar: yetişkin hayatın küçük felaketleri (yıllık temel giderin oranı olarak)
+const SURPRISES = [
+  ['🦷 Diş tedavisi (kanal, dolgu)', 0.05], ['🔥 Kombi bozuldu, yenisi alındı', 0.06], ['📱 Telefonun düştü, ekran kırıldı', 0.03],
+  ['🚗 Arabanın şanzımanı gitti', 0.09], ['💧 Su tesisatı patladı, komşunun tavanı', 0.05], ['🏥 Özel hastanede tetkik ve tedavi', 0.07],
+  ['👔 Düğün sezonu: takı, kıyafet, yol', 0.04], ['🧾 Unutulan bir fatura, gecikme faiziyle', 0.02], ['🚓 Trafik cezası', 0.015],
+  ['🧳 Ailede acil bir durum için yol masrafı', 0.03], ['💻 Bilgisayarın anakartı yandı', 0.04], ['🐕 Evcil hayvanın veteriner masrafı', 0.025],
+];
 
 export function jobEligible(s, id) {
   const J = JOBS[id];
@@ -776,14 +790,15 @@ export function endYear(s) {
       const wf = need ? Math.min(1, y.workDone / need) : 1;
       // Futbolda maaş performansa çok daha bağlı: yedek kalan az, yıldız çok kazanır
       const perfF = J.path === 'futbol' ? Math.min(1.4, 0.55 + perf / 110) : 0.85 + perf / 333;
-      let sal = J.salary * levelMult(j) * 12 * pi * perfF * (0.35 + 0.65 * wf);
+      let sal = J.salary * payMult(j) * 12 * pi * perfF * (0.35 + 0.65 * wf);
+      if (!j.exp) sum.notes.push('🆕 İşe yeni başladın: ilk yıl deneme maaşıyla çalıştın. Tecrübe kazandıkça maaşın artacak.');
       if (s.traits.mizac === 'hirsli') sal *= 1.05;
       if (y.asker === 'normal') { sal *= 0.5; sum.notes.push('🪖 Yılın yarısı askerde geçti; maaşın o süre için ödenmedi (işin seni bekledi).'); }
       if (wf < 1) sum.notes.push(wf === 0 ? '⚠️ Bu yıl işe hiç gitmedin! Maaşının çoğu kesildi; üst üste olursa kovulursun.' : `⚠️ Mesailerin eksikti (${y.workDone}/${need}); maaşın kesintili yattı.`);
       if (wf === 0) j.absent = (j.absent || 0) + 1; else j.absent = 0;
       if (J.farm) {
         const farmPerf = j.farmSum ? j.farmSum / Math.max(1, j.perfN) : 45;
-        sal = J.salary * levelMult(j) * 12 * pi * (0.5 + farmPerf / 100) * r.float(0.85, 1.2);
+        sal = J.salary * payMult(j) * 12 * pi * (0.5 + farmPerf / 100) * r.float(0.85, 1.2);
       }
       if (j.id === 'cirak' && s.flags.kendiDukkan) sal *= 1.7;
       if (s.age < 18 && j.id !== 'cirak') sal *= 0.5;
@@ -799,6 +814,7 @@ export function endYear(s) {
       if (J.path === 'futbol' && j.id === 'futbolcu') { fee = sal * 0.1; s.money -= fee; sum.expense.push(['Menajer payı (%10)', fee]); }
       earned += sal - tax - fee;
       j.years++;
+      j.exp = (j.exp || 0) + 1;
       j.lastPerf = perf;
       j.perfAll = ((j.perfAll || perf) * 2 + perf) / 3;
       // Terfi
@@ -817,6 +833,27 @@ export function endYear(s) {
         log(s, `${jobTitle(j)} işinden çıkarıldı.`);
         quitJob(s);
         addStat(s, 'mutluluk', -8);
+      }
+      // Ekonomi kötüyse şirketler küçülür: işten çıkarılma. İyi çalışan ve kıdemli daha güvende.
+      if (s.career.job && !J.farm && J.path !== 'futbol') {
+        const cyc = s.market?.next?.cycle ?? s.market?.cycle;          // bu yılın ekonomisi (falda görünen)
+        let p = PUBLIC_JOBS.includes(j.id) ? 0.003 : (LAYOFF[J.path] ?? 0.035);
+        p *= cyc === 'ayi' ? 2.6 : cyc === 'boga' ? 0.5 : 1;
+        if (s.market?.next?.crisis) p *= 1.8;
+        p *= Math.max(0.4, 1.35 - perf / 100) * (j.level > 0 ? 0.75 : 1);
+        if (r.chance(p)) {
+          const monthly = J.salary * payMult(j) * pi;
+          const sev = monthly * Math.min(20, j.exp || 1);          // kıdem tazminatı: çalışılan her yıl için bir aylık
+          const dole = j.exp >= 1 ? monthly * 0.4 * 6 : 0;        // işsizlik maaşı: 6 ay, maaşın %40'ı
+          s.money += sev + dole;
+          sum.income.push(['Kıdem tazminatı', sev]);
+          if (dole) sum.income.push(['İşsizlik maaşı (6 ay)', dole]);
+          sum.notes.push(cyc === 'ayi' ? '📉 Ekonomi kötü gidiyor: şirket küçüldü ve sen de işten çıkarıldın. Kariyer sekmesinden yeni iş ara.' : '📦 Şirketin yeniden yapılandı, pozisyonun kaldırıldı: işten çıkarıldın. Kariyer sekmesinden yeni iş ara.');
+          log(s, `${jobTitle(j)} işinden çıkarıldı (küçülme).`, 'rare');
+          s.life.layoffs = (s.life.layoffs || 0) + 1;
+          quitJob(s);
+          addStat(s, 'mutluluk', -10);
+        }
       }
       if (s.career.job) { s.career.job.perfSum = 0; s.career.job.perfN = 0; s.career.job.farmSum = 0; }
       // Futbolcu emekliliği
@@ -858,13 +895,17 @@ export function endYear(s) {
       else if (s.edu.stage === 'uni') {
         // Öğrencinin gideri: aile payını kendi kasasından öder (kasası elverdiği ölçüde)
         const famShare = [0, 0.5, 0.9, 1][wr];
-        const full = cost * (s.flags.burs ? 0.5 : 1);
+        const full = cost * 0.6 * (s.flags.burs ? 0.5 : 1);    // yurt / paylaşımlı ev
         const fam = s.home && s.family.parents.some(p => p.alive) ? Math.min(full * famShare, Math.max(0, s.home.cash + homeBudget(s).net)) : 0;
         y.familyPaid += fam;
         if (fam > 0) sum.notes.push(`🎓 Ailen okul masraflarının ${fmt(fam)} kadarını karşıladı.`);
         cost = full - fam;
       }
       else if (!s.career.job && !s.career.biz && !s.career.retired) cost *= 0.55; // işsizken asgari yaşam (aileyle / küçük ev)
+      else if (livingHome(s) && !s.rel.married) cost *= 0.7;          // ailenle yaşıyorsan kira yok, eve katkı payı var
+      // İnsan gelirine göre yaşar: dar gelirli kazancının neredeyse hepsini harcar (daha küçük ev,
+      // daha ucuz mutfak) ama gideri kazancını katlamaz; yine de bir alt sınırın altına inemez.
+      if (s.age >= 18 && s.edu.stage !== 'uni' && earned > 0 && cost > earned * 0.92) cost = Math.max(cost * 0.6, earned * 0.92);
       if (s.rel.married && s.rel.partner) {
         const P = s.rel.partner;
         cost *= 1.5;
@@ -879,6 +920,15 @@ export function endYear(s) {
       const kids = s.rel.children.filter(c => c.age < 18).length;
       cost += kids * 7000 * 12 * pi;
       if (cost > 0) { s.money -= cost; sum.expense.push(['Yaşam gideri (kira, fatura, mutfak)', cost]); }
+      // Hayat sürprizlerle dolu: kendi evini geçindiren yetişkinin yılda bir iki beklenmedik masrafı olur
+      if (s.age >= 18 && s.edu.stage !== 'uni' && !(livingHome(s) && !s.rel.married)) {
+        for (let k = 0; k < 2; k++) {
+          if (!r.chance(k ? 0.25 : 0.6)) break;
+          const [what, frac] = r.pick(SURPRISES);
+          const c = lc * 12 * pi * frac * r.float(0.7, 1.4) * (s.flags.sigorta ? 0.7 : 1);
+          s.money -= c; sum.expense.push([what, c]);
+        }
+      }
       // Yaşam standardı: gelir arttıkça araba, tatil, restoran, lüks harcamalar da artar
       if (s.age >= 18 && earned > 0) {
         const ls = lifestyleCost(s, earned, lc * 12 * pi);
@@ -922,7 +972,9 @@ export function endYear(s) {
     // Borç
     if (s.money < 0) {
       if (s.savings > 0) { const t = Math.min(s.savings, -s.money); s.savings -= t; s.money += t; sum.notes.push('🏦 Açığı birikiminden kapattın.'); }
-      if (s.money < 0 && s.career.biz && s.career.biz.step > 0) {
+      // İşletme kötü bir yılı krediyle atlatır; iflas, borç işletmenin yarım yıllık cirosunu aşınca gelir
+      const bizYearly = s.career.biz ? BIZ_STEPS[s.career.biz.step].monthly * 12 * pi : 0;
+      if (s.money < -bizYearly * 0.5 && s.career.biz && s.career.biz.step > 0) {
         const ns = bankrupt(s);
         s.life.bankrupt++;
         bankOf(s).score = Math.max(0, bankOf(s).score - 30);

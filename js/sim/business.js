@@ -3,12 +3,12 @@ import { fmtTL } from '../core/util.js';
 // skill: basamak için gereken ticaret becerisi. Dükkândan itibaren tam zamanlı bir meslektir.
 export const BIZ_STEPS = [
   { name: 'Küçük satışlar',     icon: '🍪', age: 12, capital: 0,          monthly: 250,     rep: 0,  prevYears: 0, skill: 0,  risk: 0.05, mgs: ['paraustu', 'pazarlik', 'para_say'] },
-  { name: 'Pazar tezgâhı',      icon: '🧺', age: 15, capital: 15000,      monthly: 6000,    rep: 0,  prevYears: 2, skill: 20, risk: 0.10, mgs: ['pazarlik', 'fiyat', 'paraustu', 'terazi', 'musteri_sikayeti', 'taze_mi', 'karpuz_tasi'] },
-  { name: 'Dükkân',             icon: '🏪', age: 20, capital: 250000,     monthly: 45000,   rep: 30, prevYears: 2, skill: 45, risk: 0.12, mgs: ['fiyat', 'stok', 'pazarlik', 'stok_sayimi', 'sahte_para', 'gelir_gider', 'iade_masasi', 'taze_mi'] },
-  { name: 'E-ticaret mağazası', icon: '📦', age: 23, capital: 400000,     monthly: 85000,   rep: 40, prevYears: 2, skill: 55, risk: 0.15, mgs: ['urunsayfa', 'stok', 'fiyat', 'kargo_istif', 'musteri_sikayeti', 'gelir_gider', 'iade_masasi', 'spam_filtre'] },
-  { name: 'Toptancılık',        icon: '🚛', age: 27, capital: 2500000,    monthly: 150000,  rep: 60, prevYears: 3, skill: 65, risk: 0.15, mgs: ['pazarlik', 'stok', 'rota', 'kargo_istif', 'yuzde_hesap', 'yukleme'] },
-  { name: 'Kendi markası',      icon: '🏷️', age: 31, capital: 12000000,   monthly: 320000,  rep: 75, prevYears: 4, skill: 72, risk: 0.18, mgs: ['urunsayfa', 'fiyat', 'konusma', 'basin_toplantisi', 'kriz_yonetimi'] },
-  { name: 'İhracat',            icon: '🌍', age: 36, capital: 60000000,   monthly: 900000,  rep: 90, prevYears: 5, skill: 80, risk: 0.20, mgs: ['pazarlik', 'stok', 'konusma', 'yuzde_hesap', 'kriz_yonetimi'] },
+  { name: 'Pazar tezgâhı',      icon: '🧺', age: 15, capital: 40000,      monthly: 5000,    rep: 0,  prevYears: 2, skill: 20, risk: 0.10, mgs: ['pazarlik', 'fiyat', 'paraustu', 'terazi', 'musteri_sikayeti', 'taze_mi', 'karpuz_tasi'] },
+  { name: 'Dükkân',             icon: '🏪', age: 20, capital: 900000,     monthly: 52000,   rep: 30, prevYears: 2, skill: 45, risk: 0.12, mgs: ['fiyat', 'stok', 'pazarlik', 'stok_sayimi', 'sahte_para', 'gelir_gider', 'iade_masasi', 'taze_mi'] },
+  { name: 'E-ticaret mağazası', icon: '📦', age: 23, capital: 1600000,     monthly: 78000,   rep: 40, prevYears: 2, skill: 55, risk: 0.15, mgs: ['urunsayfa', 'stok', 'fiyat', 'kargo_istif', 'musteri_sikayeti', 'gelir_gider', 'iade_masasi', 'spam_filtre'] },
+  { name: 'Toptancılık',        icon: '🚛', age: 27, capital: 5000000,    monthly: 210000,  rep: 60, prevYears: 3, skill: 65, risk: 0.15, mgs: ['pazarlik', 'stok', 'rota', 'kargo_istif', 'yuzde_hesap', 'yukleme'] },
+  { name: 'Kendi markası',      icon: '🏷️', age: 31, capital: 16000000,   monthly: 500000,  rep: 75, prevYears: 4, skill: 72, risk: 0.18, mgs: ['urunsayfa', 'fiyat', 'konusma', 'basin_toplantisi', 'kriz_yonetimi'] },
+  { name: 'İhracat',            icon: '🌍', age: 36, capital: 60000000,   monthly: 1350000,  rep: 90, prevYears: 5, skill: 80, risk: 0.20, mgs: ['pazarlik', 'stok', 'konusma', 'yuzde_hesap', 'kriz_yonetimi'] },
 ];
 export const bizFullTime = b => !!b && b.step >= 2;
 
@@ -82,8 +82,8 @@ export function bizYear(state, rng) {
   const ins = state.flags.sigorta;
   const fits = x => b.step >= (x.minStep ?? 0) && b.step <= (x.maxStep ?? 9);
   const pCrash = s.risk * 0.3 * (1.45 - skill / 100) * (ins ? 0.8 : 1) * (b.trend < -0.4 ? 1.6 : 1) * (b.step === 0 ? 0 : 1);
-  const pBoom = (0.025 + b.step * 0.007) * (0.35 + skill / 100) * (b.trend > 0.3 ? 1.6 : 1) * (1 + state.stats.itibar / 200);
-  const pBad = s.risk * (1.3 - skill / 100) * (ins ? 0.7 : 1) * (1 - b.trend * 0.35);
+  const pBoom = (0.012 + b.step * 0.004) * (0.35 + skill / 100) * (b.trend > 0.3 ? 1.6 : 1) * (1 + state.stats.itibar / 200);
+  const pBad = s.risk * (1.3 - skill / 100) * (ins ? 0.7 : 1) * (1 - b.trend * 0.35) * (b.years < 2 && b.step >= 2 ? 1.6 : 1);
   let net, kind, reason = null;
   const roll = rng.next();
   if (roll < pCrash) {
@@ -100,7 +100,7 @@ export function bizYear(state, rng) {
     net = -0.8 * yearly * rng.float(0.4, 1);
   } else {
     kind = 'good';
-    net = yearly * (0.2 + 1.2 * skill / 100) * rng.float(0.85, 1.15) * (1 + b.trend * 0.25);
+    net = yearly * (0.45 + 0.9 * skill / 100) * rng.float(0.8, 1.15) * (1 + b.trend * 0.3);
     net *= 1 + Math.min(0.15, state.stats.itibar / 600); // sadık müşteri
   }
   // Kart kararlarından gelen büyüme/küçülme etkisi (ör. viral ürün için kapasite artırdın)

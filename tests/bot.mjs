@@ -8,7 +8,8 @@ import { setBank } from '../js/sim/questions.js';
 import { JOBS } from '../js/sim/careers.js';
 import { availableActions } from '../js/sim/actions.js';
 import * as Y from '../js/sim/year.js';
-import { nextStepReqs, advanceBiz } from '../js/sim/business.js';
+import { nextStepReqs, advanceBiz, BIZ_STEPS } from '../js/sim/business.js';
+import { portfolioValue } from '../js/sim/finance.js';
 import { choosePartner } from '../js/sim/partner.js';
 import { giveToFamily, livingHome } from '../js/sim/household.js';
 import { finishService } from '../js/sim/military.js';
@@ -52,9 +53,12 @@ export function botLife(seed, skill = 60, opts = {}) {
     // İş
     if (s.age >= 18 && !s.career.job && s.edu.stage !== 'uni' && Y.epLeft(s) >= 1) {
       const offers = Y.jobOffers(s).filter(o => !o.miss.length).sort((a, b) => b.job.salary - a.job.salary);
-      if (offers.length && s.energy.value >= 14) {
+      // gerçek bir oyuncu gibi: en iyi işten başlayıp mülakatı geçene kadar birkaç başvuru
+      for (const o of offers.slice(0, 3)) {
+        if (Y.epLeft(s) < 1) break;
+        s.energy.value = Math.max(s.energy.value, 30);
         Y.spendActionOnly(s, 'is_ara');
-        if (mg() >= Y.interviewNeed(offers[0].id) - 10) Y.hireJob(s, offers[0].id);
+        if (mg() >= Y.interviewNeed(o.id) - 10) { Y.hireJob(s, o.id); break; }
       }
     }
     if (opts.biz && s.age >= 10 && !s.career.biz && Y.epLeft(s) >= 1) Y.startBiz(s);
@@ -102,6 +106,9 @@ export function botLife(seed, skill = 60, opts = {}) {
     assert.ok(c2.ok, `Yıl bitirilemedi (yaş ${s.age}): ${c2.reasons.join(', ')}`);
     const sum = Y.endYear(s);
     (s._moneyAt ||= {})[s.age] = Math.round(s.money);
+    // servet: nakit dışında birikim, hisse, ev, işletmeye konmuş sermaye; eksi krediler
+    (s._wealthAt ||= {})[s.age] = Math.round((s.savings || 0) + portfolioValue(s) + (s.houses || []).reduce((t, h) => t + (h.value || 0), 0)
+      + (s.career.biz ? BIZ_STEPS[s.career.biz.step].capital * s.priceIndex : 0) - (s.bank?.loans || []).reduce((t, l) => t + (l.left || 0), 0));
     (s._healthAt ||= {})[s.age] = Math.round(s.stats.saglik);
     if (s.age === 50) s._biz50 = s.career.biz?.step ?? -1;
     for (const k in s.stats) assert.ok(Number.isFinite(s.stats[k]) && s.stats[k] >= 0 && s.stats[k] <= 100, `stat ${k}=${s.stats[k]}`);

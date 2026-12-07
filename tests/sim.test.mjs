@@ -429,3 +429,32 @@ test('ölen anne/babadan sonra onları anan kart, seçenek ya da aile eylemi gel
   Y.startYear(s);
   assert.ok(!availableActions(s).some(a => a.id === 'aile'));
 });
+
+// Para gerçekçi olmalı: genç yaşta zenginlik yok, hiçbir meslek yolu tek başına parayı götürmez,
+// ama en büyük servetler riskli yollarda da (ticaret) mümkün. Değerler bugünün parasıyla (fiyat endeksine bölünür).
+test('ekonomi gerçekçi: 25 yaşında birikim küçük, yollar arasında uçurum yok, işten çıkarılma yaşanır', async () => {
+  const { botLife } = await import('./bot.mjs');
+  const med = a => { const b = a.slice().sort((x, y) => x - y); return b[Math.floor(b.length / 2)]; };
+  const paths = {
+    doktor: { prefer: ['mat', 'fen', 'dershane', 'kitap', 'uni_ders', 'alan_sayisal'], dept: 'tip', alan: 'sayisal' },
+    tuccar: { prefer: ['isletme', 'bakkal'], biz: true, honest: true },
+    random: {},
+  };
+  const at25 = [], at45 = {}, peak = {};
+  let layoffs = 0, lives = 0;
+  for (const [name, o] of Object.entries(paths)) {
+    at45[name] = []; peak[name] = 0;
+    for (let i = 0; i < 14; i++) {
+      const s = botLife('eko-' + name + i, 75, o);
+      lives++; layoffs += s.life.layoffs || 0;
+      const real = (a) => (s._moneyAt?.[a] + (s._wealthAt?.[a] || 0)) / Math.pow(1.055, a);   // yaklaşık bugünün parası
+      if (s._moneyAt?.[25] !== undefined) at25.push(real(25));
+      if (s._moneyAt?.[45] !== undefined) { at45[name].push(real(45)); peak[name] = Math.max(peak[name], real(45)); }
+    }
+  }
+  assert.ok(med(at25) < 600000, `25 yaşında ortanca birikim bugünün parasıyla ${Math.round(med(at25))}`);
+  const m = Object.fromEntries(Object.entries(at45).map(([k, v]) => [k, med(v)]));
+  assert.ok(m.tuccar < m.random * 2 && m.tuccar < m.doktor * 2, `ticaret tek başına parayı götürmez: ${JSON.stringify(m)}`);
+  assert.ok(m.doktor > 1e6 && m.random > 5e5, `emek veren 45 yaşında bir birikim yapmıştır: ${JSON.stringify(m)}`);
+  assert.ok(layoffs > 0, `${lives} hayatta en az bir kez işten çıkarılma olur`);
+});
