@@ -315,7 +315,7 @@ async function summarySheet(sum) {
       ...sum.income.map(([k, v]) => h('div.sum-line', {}, k, h('b.pos', {}, '+' + fmtTL(v)))),
       ...sum.expense.map(([k, v]) => h('div.sum-line', {}, k, h('b.neg', {}, '−' + fmtTL(v)))),
       (sum.income.length || sum.expense.length) ? h('div.sum-line', { style: { borderBottom: 0 } }, h('b', {}, 'Net'), h('b', { class: sum.net >= 0 ? 'pos' : 'neg' }, (sum.net >= 0 ? '+' : '−') + fmtTL(Math.abs(sum.net)))) : null),
-    sum.home && s.family.parents.some(p => p.alive) ? h('div.sum-line', {}, `🏠 ${livingHome(s) ? 'Evin' : parentLabels(s).short}: ${stressLabel(sum.home.stress).t}`, h('b', { class: sum.home.delta > 0 ? 'neg' : 'pos' }, `stres ${Math.round(sum.home.stress)} (${sum.home.delta > 0 ? '+' : ''}${Math.round(sum.home.delta)})`)) : null,
+    sum.home && s.family.parents.some(p => p.alive) ? h('div.sum-line', {}, '🏠 ' + T(livingHome(s) ? 'Evin' : parentLabels(s).short) + ': ' + T(stressLabel(sum.home.stress).t), h('b', { class: sum.home.delta > 0 ? 'neg' : 'pos' }, `stres ${Math.round(sum.home.stress)} (${sum.home.delta > 0 ? '+' : ''}${Math.round(sum.home.delta)})`)) : null,
     sum.good?.length ? h('div.sec-title', {}, 'Alışkanlıklar') : null,
     (sum.good || []).map(g => h('p.small', { style: { margin: '4px 0', color: '#8ff0c4' } }, g)),
     sum.notes.length ? h('div.sec-title', {}, 'Önemli') : null,

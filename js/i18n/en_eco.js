@@ -60,4 +60,6 @@ export default {
   '🔭 Ufukta yeni şeyler var': '🔭 Something new on the horizon', '{ad} için önümüzde neler var? Bir bak.': "What lies ahead for {ad}? Take a look.",
   '📬 Seni özledik': '📬 We missed you', '{ad} bir gündür kararını bekliyor. Hayat durmuyor!': "{ad} has been waiting a day for your decision. Life doesn't stop!",
   '🃏 Yeni kartlar': '🃏 New cards', '{ad} için yeni olaylar sırada. Ne seçeceksin?': 'New events are lined up for {ad}. What will you choose?',
+  // year summary: whose home
+  'Anne-babanın evi': "Your parents' home", 'Annenin evi': "Your mum's home", 'Babanın evi': "Your dad's home",
 };

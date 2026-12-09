@@ -801,7 +801,8 @@ export function endYear(s) {
         sal = J.salary * payMult(j) * 12 * pi * (0.5 + farmPerf / 100) * r.float(0.85, 1.2);
       }
       if (j.id === 'cirak' && s.flags.kendiDukkan) sal *= 1.7;
-      if (s.age < 18 && j.id !== 'cirak') sal *= 0.5;
+      // 18 yaş altı: yarı zamanlı iş yarım maaş; çırak ve kalfa (mesleki eğitim) asgari ücretin küçük bir kısmını alır
+      if (s.age < 18) sal *= j.id === 'cirak' ? 0.4 : 0.5;
       // Futbolcu sakatlığı: yaş ilerledikçe sıklaşır, sezonun yarısını kaçırırsın
       if (j.id === 'futbolcu' && r.chance(0.1 + Math.max(0, s.age - 28) * 0.025)) {
         sal *= 0.6; addStat(s, 'saglik', -6); addStat(s, 'mutluluk', -4);
